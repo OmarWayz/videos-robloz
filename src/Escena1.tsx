@@ -122,8 +122,8 @@ const Codigo = () => {
 
 const Pantalla = () => {
   const f = useCurrentFrame();
-  const n = f < 8 ? 0 : ([1, 0.15, 0.1, 0.9, 0.2, 0.1, 0.7, 1][f - 8] ?? 1);
-  const golpe = entre(f, 8, 20, 1.18, 1, Easing.out(Easing.cubic));
+  const n = f < 29 ? 0 : ([1, 0.15, 0.9, 0.2, 0.7, 1][f - 29] ?? 1);
+  const golpe = entre(f, 29, 41, 1.18, 1, Easing.out(Easing.cubic));
   return (
     <AbsoluteFill>
       <Camara src="pantalla" desde={[0.52, 0.5, 1.02]} hasta={[0.68, 0.45, 1.38]}>
@@ -152,12 +152,12 @@ export const Escena1 = () => (
     <Sequence name="Mapa" durationInFrames={75}><Mapa /></Sequence>
     <Sequence name="Fachada" from={75} durationInFrames={60}><Fachada /></Sequence>
     <Sequence name="Chico" from={135} durationInFrames={45}><Chico /></Sequence>
-    <Sequence name="Pantalla" from={180} durationInFrames={60}><Pantalla /></Sequence>
+    <Sequence name="Pantalla" from={180} durationInFrames={75}><Pantalla /></Sequence>
     <Destello en={[75, 135, 180]} />
     <Sequence from={6} durationInFrames={66}><Rotulo lineas={['¿Sabías que el hacker', 'más famoso de España']} destacada={1} y={1280} /></Sequence>
     <Sequence from={72} durationInFrames={45}><Rotulo lineas={['empezó su carrera', 'delictiva']} destacada={1} y={1280} /></Sequence>
     <Sequence from={117} durationInFrames={57}><Rotulo lineas={['cuando solo era', 'un adolescente?']} destacada={1} y={1280} /></Sequence>
-    <Sequence from={180} durationInFrames={60}><Rotulo lineas={['Se hacía llamar...']} y={170} /></Sequence>
+    <Sequence from={180} durationInFrames={75}><Rotulo lineas={['Se hacía llamar...']} y={170} /></Sequence>
     <Audio src={staticFile('clips/escena1.wav')} />
   </AbsoluteFill>
 );
