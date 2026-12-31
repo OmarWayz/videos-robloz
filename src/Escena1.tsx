@@ -1,9 +1,19 @@
 import {AbsoluteFill, Audio, Easing, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Camara, entre, H, Luz, Motas, W} from './Camara';
+import {Dedos, type Mano} from './Dedos';
 import {Rotulo} from './Rotulo';
 
 const MADRID = [0.46, 0.483] as const;
 const CIUDADES = [[0.77, 0.42], [0.67, 0.5], [0.64, 0.54], [0.31, 0.59], [0.27, 0.56], [0.2, 0.39], [0.22, 0.35], [0.45, 0.35], [0.63, 0.41], [0.34, 0.585], [0.6, 0.57], [0.29, 0.53]] as const;
+
+const MANOS_CHICO: readonly Mano[] = [
+  {centro: [682, 965], radio: 55, dedos: [[664, 979], [698, 988], [716, 982]]},
+  {centro: [580, 1065], radio: 55, dedos: [[611, 1050], [606, 1069], [591, 1090], [571, 1099]]},
+];
+const MANOS_PANTALLA: readonly Mano[] = [
+  {centro: [430, 1190], radio: 100, dedos: [[493, 1183], [502, 1203], [475, 1234]]},
+  {centro: [640, 1340], radio: 100, dedos: [[580, 1311], [643, 1288], [676, 1298], [704, 1322], [712, 1350]]},
+];
 
 const Red = () => {
   const f = useCurrentFrame();
@@ -87,6 +97,7 @@ const Chico = () => {
   return (
     <AbsoluteFill>
       <Camara src="chico" desde={[0.5, 0.47, 1.02]} hasta={[0.55, 0.42, 1.45]}>
+        <Dedos src="chico" manos={MANOS_CHICO} desfase={0} />
         <AbsoluteFill style={{background: '#ff7a1a', mixBlendMode: 'color', opacity: (1 - verde) * 0.75}} />
         <Luz x={0.65} y={0.555} r={230} color="#b8ffd6" fuerza={0.15 + 0.4 * tecla} />
         <Luz x={0.82} y={0.36} r={420} color="#2dff7a" fuerza={verde * (0.3 + 0.08 * Math.sin(f / 2))} />
@@ -116,6 +127,7 @@ const Pantalla = () => {
   return (
     <AbsoluteFill>
       <Camara src="pantalla" desde={[0.52, 0.5, 1.02]} hasta={[0.68, 0.45, 1.38]}>
+        <Dedos src="pantalla" manos={MANOS_PANTALLA} desfase={45} />
         <Codigo />
         <Luz x={0.73} y={0.42} r={520} color="#2dff7a" fuerza={0.28 + 0.1 * random(`p${Math.floor(f / 2)}`)} />
         <Luz x={0.71} y={0.66} r={220} color="#c8ffe0" fuerza={0.15 + 0.35 * random(`k${Math.floor(f / 3)}`)} />
@@ -145,7 +157,7 @@ export const Escena1 = () => (
     <Sequence from={6} durationInFrames={66}><Rotulo lineas={['¿Sabías que el hacker', 'más famoso de España']} destacada={1} y={1280} /></Sequence>
     <Sequence from={72} durationInFrames={45}><Rotulo lineas={['empezó su carrera', 'delictiva']} destacada={1} y={1280} /></Sequence>
     <Sequence from={117} durationInFrames={57}><Rotulo lineas={['cuando solo era', 'un adolescente?']} destacada={1} y={1280} /></Sequence>
-    <Sequence from={180} durationInFrames={60}><Rotulo lineas={['Se hacía llamar...']} y={1280} /></Sequence>
+    <Sequence from={180} durationInFrames={60}><Rotulo lineas={['Se hacía llamar...']} y={170} /></Sequence>
     <Audio src={staticFile('clips/escena1.wav')} />
   </AbsoluteFill>
 );
