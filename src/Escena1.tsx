@@ -1,7 +1,7 @@
 import {AbsoluteFill, Audio, Easing, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Camara, entre, H, Luz, Motas, W} from './Camara';
 import {Dedos, type Mano} from './Dedos';
-import {Rotulo} from './Rotulo';
+import {Subtitulos, type Frase} from './Subtitulos';
 
 const MADRID = [0.46, 0.483] as const;
 const CIUDADES = [[0.77, 0.42], [0.67, 0.5], [0.64, 0.54], [0.31, 0.59], [0.27, 0.56], [0.2, 0.39], [0.22, 0.35], [0.45, 0.35], [0.63, 0.41], [0.34, 0.585], [0.6, 0.57], [0.29, 0.53]] as const;
@@ -13,6 +13,14 @@ const MANOS_CHICO: readonly Mano[] = [
 const MANOS_PANTALLA: readonly Mano[] = [
   {centro: [430, 1190], radio: 100, dedos: [[493, 1183], [502, 1203], [475, 1234]]},
   {centro: [640, 1340], radio: 100, dedos: [[580, 1311], [643, 1288], [676, 1298], [704, 1322], [712, 1350]]},
+];
+
+// Tiempos sacados del audio del narrador.
+const FRASES: readonly Frase[] = [
+  {y: 1280, hasta: 2.4, lineas: [[['¿Sabías', 0.2], ['que', 0.55], ['el', 0.65], ['hacker', 0.8]], [['más', 1.28], ['famoso', 1.45], ['de', 1.82], ['España', 1.95]]]},
+  {y: 1280, hasta: 3.9, lineas: [[['empezó', 2.4], ['su', 2.85], ['carrera', 2.98]], [['delictiva', 3.38]]]},
+  {y: 1280, hasta: 5.8, lineas: [[['cuando', 3.92], ['solo', 4.24], ['era', 4.62]], [['un', 4.73], ['adolescente?', 4.88]]]},
+  {y: 170, hasta: 8.5, lineas: [[['Se', 5.88], ['hacía', 6.05], ['llamar...', 6.34]]]},
 ];
 
 const Red = () => {
@@ -154,10 +162,7 @@ export const Escena1 = () => (
     <Sequence name="Chico" from={135} durationInFrames={45}><Chico /></Sequence>
     <Sequence name="Pantalla" from={180} durationInFrames={75}><Pantalla /></Sequence>
     <Destello en={[75, 135, 180]} />
-    <Sequence from={6} durationInFrames={66}><Rotulo lineas={['¿Sabías que el hacker', 'más famoso de España']} destacada={1} y={1280} /></Sequence>
-    <Sequence from={72} durationInFrames={45}><Rotulo lineas={['empezó su carrera', 'delictiva']} destacada={1} y={1280} /></Sequence>
-    <Sequence from={117} durationInFrames={57}><Rotulo lineas={['cuando solo era', 'un adolescente?']} destacada={1} y={1280} /></Sequence>
-    <Sequence from={180} durationInFrames={75}><Rotulo lineas={['Se hacía llamar...']} y={170} /></Sequence>
+    <Subtitulos frases={FRASES} />
     <Audio src={staticFile('clips/escena1.wav')} />
   </AbsoluteFill>
 );
