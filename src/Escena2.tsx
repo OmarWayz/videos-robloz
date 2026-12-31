@@ -10,7 +10,7 @@ const FRASES: readonly Frase[] = [
   {y: 330, hasta: 6.95, lineas: [[['Uno', 5.43], ['de', 5.65], ['sus', 5.83]], [['primeros', 6.07], ['golpes', 6.55]]]},
   {y: 330, hasta: 8.05, lineas: [[['fue', 6.95], ['cambiarse', 7.28]]]},
   {y: 1360, hasta: 9.85, lineas: [[['las', 8.07], ['notas', 8.18]], [['del', 8.55], ['instituto,', 8.8]]]},
-  {y: 1360, hasta: 11.8, lineas: [[['y', 9.9], ['las', 10.02], ['de', 10.16]], [['varios', 10.26], ['compañeros.', 10.65]]]},
+  {y: 1360, hasta: 13.2, lineas: [[['y', 9.9], ['las', 10.02], ['de', 10.16]], [['varios', 10.26], ['compañeros.', 10.65]]]},
 ];
 
 // [fotograma en que se abre, x, y, ancho, giro, título]
@@ -112,20 +112,40 @@ const Diez = () => {
 // Posición de cada 10 en la imagen de la clase (0 a 1) y momento en que salta.
 const DIECES: readonly (readonly [number, number, number])[] = [[0.65, 0.625, 4], [0.35, 0.52, 11], [0.88, 0.474, 17], [0.355, 0.392, 23], [0.5, 0.397, 28], [0.055, 0.395, 33]];
 
+// Desde este fotograma toda la clase se ríe. [x, y, radio x, radio y] de cada cabeza.
+const RISA = 24;
+const CABEZAS: readonly (readonly [number, number, number, number])[] = [[240, 715, 105, 120], [500, 645, 90, 105], [810, 885, 115, 125], [185, 1020, 125, 140], [515, 1250, 140, 165]];
+
 const Clase = () => {
   const f = useCurrentFrame();
+  const rien = f >= RISA;
   return (
     <AbsoluteFill>
-      <Camara src="clase" desde={[0.62, 0.6, 1.9]} hasta={[0.5, 0.5, 1.0]} easing={Easing.out(Easing.quad)}>
+      <Camara src={rien ? 'clase_risa' : 'clase'} desde={[0.62, 0.6, 1.9]} hasta={[0.5, 0.5, 1.0]} easing={Easing.out(Easing.quad)}>
+        {/* cabezas que se sacuden con la risa */}
+        {rien && CABEZAS.map(([x, y, rx, ry], i) => {
+          const fase = Math.abs(Math.sin((f - RISA) * 0.55 + i * 1.3));
+          const mascara = `radial-gradient(ellipse ${rx}px ${ry}px at ${x}px ${y}px, #000 65%, transparent 100%)`;
+          return <Img key={x} src={staticFile('imagenes/clase_risa.jpg')} style={{position: 'absolute', width: W, height: H, transformOrigin: `${x}px ${y + ry}px`, transform: `translateY(${-fase * 11}px) rotate(${Math.sin((f - RISA) * 0.3 + i) * 1.6}deg)`, WebkitMaskImage: mascara, maskImage: mascara}} />;
+        })}
         {DIECES.map(([x, y, cuando], i) => {
           if (f < cuando) return null;
           const s = entre(f, cuando, cuando + 10, 1.55, 1.08, Easing.out(Easing.back(3)));
           const mascara = `radial-gradient(ellipse 80px 95px at ${x * W}px ${y * H}px, #000 62%, transparent 100%)`;
           return (
             <AbsoluteFill key={i}>
-              <Img src={staticFile('imagenes/clase.jpg')} style={{position: 'absolute', width: W, height: H, transformOrigin: `${x * W}px ${y * H}px`, transform: `scale(${s})`, WebkitMaskImage: mascara, maskImage: mascara}} />
+              <Img src={staticFile(rien ? 'imagenes/clase_risa.jpg' : 'imagenes/clase.jpg')} style={{position: 'absolute', width: W, height: H, transformOrigin: `${x * W}px ${y * H}px`, transform: `scale(${s})`, WebkitMaskImage: mascara, maskImage: mascara}} />
               <Luz x={x} y={y} r={150} color="#7dff9a" fuerza={entre(f, cuando, cuando + 14, 0.95, 0.2)} />
             </AbsoluteFill>
+          );
+        })}
+        {CABEZAS.map(([x, y, rx, ry], i) => {
+          const t = (f - RISA - i * 3) % 24;
+          if (f < RISA + i * 3) return null;
+          return (
+            <div key={y} style={{position: 'absolute', left: x - 70, top: y - ry - 30 - t * 2.5, width: 140, textAlign: 'center', fontFamily: 'Cabin', fontWeight: 700, fontSize: 46, color: '#fff', WebkitTextStroke: '8px #241006', paintOrder: 'stroke', opacity: entre(t, 0, 4) * entre(t, 16, 23, 1, 0), transform: `rotate(${i % 2 ? 10 : -10}deg) scale(${entre(t, 0, 6, 0.5, 1)})`}}>
+              ¡JA JA!
+            </div>
           );
         })}
       </Camara>
@@ -139,7 +159,7 @@ export const Escena2 = () => (
     <Sequence name="Tutoriales" durationInFrames={162}><Tutoriales /></Sequence>
     <Sequence name="Suspenso" from={162} durationInFrames={81}><Suspenso /></Sequence>
     <Sequence name="Diez" from={243} durationInFrames={53}><Diez /></Sequence>
-    <Sequence name="Clase" from={296} durationInFrames={58}><Clase /></Sequence>
+    <Sequence name="Clase" from={296} durationInFrames={100}><Clase /></Sequence>
     <Subtitulos frases={FRASES} />
     <Audio src={staticFile('clips/escena2.wav')} />
   </AbsoluteFill>
