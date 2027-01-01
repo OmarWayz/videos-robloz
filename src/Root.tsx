@@ -12,7 +12,7 @@ import {Escena8} from './Escena8';
 
 export const Root = () => (
   <>
-    <Composition id="Escena8" component={Escena8} durationInFrames={759} fps={30} width={1080} height={1920} />
+    <Composition id="Escena8" component={Escena8} durationInFrames={825} fps={30} width={1080} height={1920} />
     <Composition id="Escena7" component={Escena7} durationInFrames={768} fps={30} width={1080} height={1920} />
     <Composition id="Escena6" component={Escena6} durationInFrames={900} fps={30} width={1080} height={1920} />
     <Composition id="Escena5" component={Escena5} durationInFrames={432} fps={30} width={1080} height={1920} />

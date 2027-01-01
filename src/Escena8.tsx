@@ -112,13 +112,14 @@ const Final = () => {
       <Motas color="#ffd9a0" n={35} />
       <Rotulo texto="¿GENIO?" x={340} y={640} desde={52} color="#5dff9c" talla={100} />
       <Rotulo texto="¿PUERTAS ABIERTAS?" x={W / 2} y={830} desde={122} color="#ffbe46" giro={4} talla={72} />
-      <Rotulo texto="COMENTA 👇" x={W / 2} y={1450} desde={165} color="#57d8ff" giro={0} talla={92} />
-      <AbsoluteFill style={{background: '#000', opacity: entre(f, 208, 222)}} />
+      <Rotulo texto="💬 COMENTA TU OPINIÓN" x={W / 2} y={1290} desde={165} color="#57d8ff" giro={-3} talla={66} />
+      <Rotulo texto="↗ COMPARTE EL VIDEO" x={W / 2} y={1470} desde={190} color="#ffbe46" giro={3} talla={70} />
+      <AbsoluteFill style={{background: '#000', opacity: entre(f, 274, 288)}} />
     </AbsoluteFill>
   );
 };
 
-const PLANOS = [[Telefono, 0], [Madrugada, 188], [Nota, 308], [Acusado, 386], [Final, 537], [null, 759]] as const;
+const PLANOS = [[Telefono, 0], [Madrugada, 188], [Nota, 308], [Acusado, 386], [Final, 537], [null, 825]] as const;
 
 export const Escena8 = () => (
   <AbsoluteFill style={{backgroundColor: '#05070f'}}>
