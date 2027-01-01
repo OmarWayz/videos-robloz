@@ -1,4 +1,4 @@
-import {AbsoluteFill, Audio, Easing, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Camara, entre, H, Luz, Motas, W} from './Camara';
 import {Subtitulos, type Frase, type Palabra} from './Subtitulos';
 
@@ -18,8 +18,8 @@ const FRASES: readonly Frase[] = [
   frase(1360, 20.9, [['Para', 19.76], ['muchos', 19.96], ['jóvenes', 20.35]]),
   frase(1360, 23.3, [['era', 20.92], ['una', 21.0], ['especie', 21.1]], [['de', 21.48], ['Robin', 21.64], ['Hood', 22.2], ['digital.', 22.68]]),
   frase(1360, 25.2, [['Para', 23.32], ['la', 23.64], ['Policía,', 23.72]], [['era', 24.5], ['otra', 24.68], ['cosa:', 24.92]]),
-  frase(1360, 27.85, [['un', 25.24], ['chico', 25.55], ['capaz', 25.96], ['de', 26.28]], [['entrar', 26.36], ['donde', 26.84], ['no', 27.16], ['debía,', 27.32]]),
-  frase(1360, 29.9, [['una', 27.88], ['y', 28.36], ['otra', 28.52], ['vez.', 28.86]]),
+  frase(260, 27.85, [['un', 25.24], ['chico', 25.55], ['capaz', 25.96], ['de', 26.28]], [['entrar', 26.36], ['donde', 26.84], ['no', 27.16], ['debía,', 27.32]]),
+  frase(260, 29.9, [['una', 27.88], ['y', 28.36], ['otra', 28.52], ['vez.', 28.86]]),
 ];
 
 const Degradado = () => <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 62%, rgba(4,6,14,.85) 75%, rgba(4,6,14,.6))'}} />;
@@ -171,18 +171,44 @@ const Buscado = () => {
   );
 };
 
+// El chico, recortado de la imagen: pies en (375,1665) y puerta con el suelo en (627,1455).
+const PIES = [375, 1665] as const;
+const Caminante = () => {
+  const f = useCurrentFrame();
+  const t = entre(f, 6, 134, 0, 1, Easing.inOut(Easing.sin));
+  const escala = 1 - 0.57 * t;
+  const andando = entre(f, 6, 16) * entre(f, 124, 136, 1, 0);
+  const paso = Math.sin(((f - 6) / 22) * Math.PI * 2);
+  const bote = Math.abs(Math.cos(((f - 6) / 22) * Math.PI * 2)) * 9 * andando;
+  const capa = (nombre: string, dy: number, giro = 0) => (
+    <Img src={staticFile(`imagenes/chico_${nombre}.png`)} style={{position: 'absolute', width: W, height: H, transformOrigin: '385px 1330px', transform: `translateY(${dy}px) rotate(${giro}deg)`}} />
+  );
+  return (
+    <>
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: `${PIES[0]}px ${PIES[1]}px`, transform: `translate(${(627 - PIES[0]) * t}px, ${(1455 - PIES[1]) * t}px) scale(${escala})`, opacity: entre(f, 128, 141, 1, 0), filter: `brightness(${1 - 0.25 * t}) drop-shadow(0 0 ${6 + 14 * t}px rgba(255,180,80,${0.35 + 0.5 * t}))`}}>
+        <div style={{position: 'absolute', left: PIES[0] - 130, top: PIES[1] - 28, width: 260, height: 60, borderRadius: '50%', background: 'radial-gradient(rgba(0,0,0,.75), transparent 70%)'}} />
+        {capa('izq', -Math.max(0, paso) * 34 * andando, paso * 1.4 * andando)}
+        {capa('der', -Math.max(0, -paso) * 34 * andando, paso * 1.4 * andando)}
+        <div style={{position: 'absolute', transform: `translateY(${-bote}px) rotate(${paso * 1.1 * andando}deg)`, transformOrigin: '385px 1330px'}}>
+          {capa('torso', 0)}
+        </div>
+      </div>
+    </>
+  );
+};
+
 const Reincide = () => {
   const f = useCurrentFrame(); // empieza en el segundo 25,2
   return (
     <AbsoluteFill>
-      <Camara src="candados" desde={[0.38, 0.7, 2.0]} hasta={[0.55, 0.6, 1.25]}>
-        <Luz x={0.61} y={0.67} r={420} color="#ffc66b" fuerza={0.55 + 0.25 * Math.sin(f / 5)} />
+      <Camara src="candados_fondo" desde={[0.45, 0.72, 1.45]} hasta={[0.56, 0.69, 1.85]}>
+        <Luz x={0.58} y={0.69} r={420} color="#ffc66b" fuerza={0.45 + 0.2 * Math.sin(f / 5) + entre(f, 120, 140, 0, 0.35)} />
+        <Caminante />
       </Camara>
-      <Rotulo texto="ACCESO" x={360} y={420} desde={81} color="#5dff9c" giro={-9} />
-      <Rotulo texto="ACCESO" x={720} y={640} desde={95} color="#5dff9c" giro={7} />
-      <Rotulo texto="ACCESO" x={W / 2} y={900} desde={110} color="#ff4b3e" giro={-4} talla={130} />
+      <Rotulo texto="ACCESO" x={300} y={1370} desde={81} color="#5dff9c" giro={-9} />
+      <Rotulo texto="ACCESO" x={760} y={1500} desde={95} color="#5dff9c" giro={7} />
+      <Rotulo texto="ACCESO" x={W / 2} y={1680} desde={110} color="#ff4b3e" giro={-4} talla={130} />
       <Motas color="#ffd9a0" n={30} />
-      <Degradado />
     </AbsoluteFill>
   );
 };
