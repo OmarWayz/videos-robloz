@@ -10,7 +10,7 @@ const MANOS_CHICO: readonly Mano[] = [
   {centro: [682, 965], radio: 55, dedos: [[664, 979], [698, 988], [716, 982]]},
   {centro: [580, 1065], radio: 55, dedos: [[611, 1050], [606, 1069], [591, 1090], [571, 1099]]},
 ];
-const MANOS_PANTALLA: readonly Mano[] = [
+export const MANOS_PANTALLA: readonly Mano[] = [
   {centro: [430, 1190], radio: 100, dedos: [[493, 1183], [502, 1203], [475, 1234]]},
   {centro: [640, 1340], radio: 100, dedos: [[580, 1311], [643, 1288], [676, 1298], [704, 1322], [712, 1350]]},
 ];
