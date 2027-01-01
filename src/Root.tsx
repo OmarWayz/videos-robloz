@@ -9,9 +9,11 @@ import {Escena5} from './Escena5';
 import {Escena6} from './Escena6';
 import {Escena7} from './Escena7';
 import {Escena8} from './Escena8';
+import {Mitnick1} from './Mitnick1';
 
 export const Root = () => (
   <>
+    <Composition id="Mitnick1" component={Mitnick1} durationInFrames={441} fps={30} width={1080} height={1920} />
     <Composition id="Escena8" component={Escena8} durationInFrames={825} fps={30} width={1080} height={1920} />
     <Composition id="Escena7" component={Escena7} durationInFrames={768} fps={30} width={1080} height={1920} />
     <Composition id="Escena6" component={Escena6} durationInFrames={900} fps={30} width={1080} height={1920} />
