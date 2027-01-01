@@ -1,5 +1,6 @@
 import {AbsoluteFill, Audio, Easing, Img, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Camara, entre, H, Luz, Motas, W} from './Camara';
+import {Pulgar} from './Pulgar';
 import {Subtitulos, type Frase, type Palabra} from './Subtitulos';
 
 const frase = (y: number, hasta: number, ...lineas: Palabra[][]): Frase => ({y, hasta, lineas});
@@ -182,6 +183,7 @@ const Pregunta = () => {
   return (
     <AbsoluteFill>
       <Camara src="movil" desde={[0.52, 0.47, 1.25]} hasta={[0.5, 0.5, 1.03]}>
+        <Pulgar src="movil" en={[772, 1246]} radio={70} alcance={[20, 14]} pantalla={[842, 1240]} />
         <Luz x={0.79} y={0.645} r={330} color="#ff2a1a" fuerza={0.15 + 0.55 * alerta} />
         <Luz x={0.47} y={0.4} r={300} color="#ff2a1a" fuerza={0.05 + 0.18 * alerta} />
       </Camara>

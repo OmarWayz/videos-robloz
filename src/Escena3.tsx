@@ -1,5 +1,6 @@
 import {AbsoluteFill, Audio, Easing, Img, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Camara, entre, H, Luz, Motas, W} from './Camara';
+import {Pulgar} from './Pulgar';
 import {Subtitulos, type Frase, type Palabra} from './Subtitulos';
 
 // Cada frase: [altura, [líneas de [palabra, segundo]]]. Tiempos sacados del audio.
@@ -113,12 +114,14 @@ const Bicis = () => {
     <AbsoluteFill>
       <Sequence durationInFrames={93} layout="none">
         <Camara src="bicis" desde={[0.4, 0.8, 2.1]} hasta={[0.42, 0.82, 1.65]}>
+          <Pulgar src="bicis" en={[565, 1108]} radio={36} alcance={[-13, 6]} pantalla={[515, 1112]} />
           <Luz x={0.37} y={0.855} r={230} color="#ffb24d" fuerza={0.35 + 0.15 * Math.sin(f / 4)} />
           <Rotulo texto="0,00 €" x={0.57 * W} y={0.775 * H} desde={62} color="#5dff9c" talla={70} />
         </Camara>
       </Sequence>
       <Sequence from={93} layout="none">
         <Camara src="bicis" desde={[0.65, 0.57, 1.9]} hasta={[0.56, 0.48, 1.2]}>
+          <Pulgar src="bicis" en={[565, 1108]} radio={36} alcance={[-13, 6]} pantalla={[515, 1112]} />
           {luces.map(([x, y], i) => {
             const t = 38 + i * 5;
             return f - 93 >= t ? <Luz key={i} x={x} y={y} r={105} color="#3dff7a" fuerza={entre(f - 93, t, t + 10, 1, 0.65)} /> : null;
@@ -140,6 +143,7 @@ const Robin = () => {
   return (
     <AbsoluteFill>
       <Camara src="bicis" desde={[0.38, 0.58, 1.45]} hasta={[0.43, 0.54, 2.05]}>
+        <Pulgar src="bicis" en={[565, 1108]} radio={36} alcance={[-13, 6]} pantalla={[515, 1112]} />
         <Luz x={0.49} y={0.565} r={260} color="#4dff8c" fuerza={entre(f, 0, 60, 0.3, 0.75) + 0.1 * Math.sin(f / 3)} />
         {new Array(22).fill(0).map((_, i) => {
           const u = ((f + i * 9) % 60) / 60;

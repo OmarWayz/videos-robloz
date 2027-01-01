@@ -1,5 +1,6 @@
 import {AbsoluteFill, Audio, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {Camara, entre, H, Luz, Motas, W} from './Camara';
+import {Pulgar} from './Pulgar';
 import {Subtitulos, type Frase, type Palabra} from './Subtitulos';
 
 const frase = (y: number, hasta: number, ...lineas: Palabra[][]): Frase => ({y, hasta, lineas});
@@ -68,6 +69,7 @@ const Estremera = () => {
   return (
     <AbsoluteFill>
       <Camara src="celda_movil" desde={[0.5, 0.4, 1.04]} hasta={[0.38, 0.54, 1.5]}>
+        <Pulgar src="celda_movil" en={[479, 1147]} radio={30} alcance={[9, 5]} pantalla={[499, 1151]} />
         <Luz x={0.45} y={0.592} r={190} color="#5dffb0" fuerza={0.45 + 0.25 * random(`m${Math.floor(f / 4)}`)} />
       </Camara>
       <Motas color="#a8e8ff" n={20} />
@@ -108,6 +110,7 @@ const Teclea = () => {
   return (
     <AbsoluteFill>
       <Camara src="celda_movil" desde={[0.42, 0.55, 1.7]} hasta={[0.45, 0.58, 2.7]}>
+        <Pulgar src="celda_movil" en={[479, 1147]} radio={30} alcance={[9, 5]} pantalla={[499, 1151]} />
         <Luz x={0.45} y={0.592} r={entre(f, 0, 120, 150, 290)} color="#5dffb0" fuerza={0.5 + 0.3 * random(`n${Math.floor(f / 3)}`)} />
         {new Array(24).fill(0).map((_, i) => {
           const u = ((f + i * 7) % 48) / 48;
