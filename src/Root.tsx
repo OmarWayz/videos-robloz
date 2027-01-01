@@ -3,9 +3,11 @@ import {Apertura} from './Apertura';
 import {DatosDeEspana} from './DatosDeEspana';
 import {Escena1} from './Escena1';
 import {Escena2} from './Escena2';
+import {Escena3} from './Escena3';
 
 export const Root = () => (
   <>
+    <Composition id="Escena3" component={Escena3} durationInFrames={897} fps={30} width={1080} height={1920} />
     <Composition id="Escena2" component={Escena2} durationInFrames={396} fps={30} width={1080} height={1920} />
     <Composition id="Escena1" component={Escena1} durationInFrames={255} fps={30} width={1080} height={1920} />
     <Composition id="Apertura" component={Apertura} durationInFrames={300} fps={30} width={1080} height={1920} />
