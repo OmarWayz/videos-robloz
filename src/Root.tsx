@@ -6,9 +6,11 @@ import {Escena2} from './Escena2';
 import {Escena3} from './Escena3';
 import {Escena4} from './Escena4';
 import {Escena5} from './Escena5';
+import {Escena6} from './Escena6';
 
 export const Root = () => (
   <>
+    <Composition id="Escena6" component={Escena6} durationInFrames={900} fps={30} width={1080} height={1920} />
     <Composition id="Escena5" component={Escena5} durationInFrames={432} fps={30} width={1080} height={1920} />
     <Composition id="Escena4" component={Escena4} durationInFrames={1104} fps={30} width={1080} height={1920} />
     <Composition id="Escena3" component={Escena3} durationInFrames={897} fps={30} width={1080} height={1920} />
