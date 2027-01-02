@@ -19,6 +19,7 @@ ESCENAS['2en'] = (10.3, (100, 180, 216), (), (2, 16, 29, 43, 242, 278))
 # las cosquillas
 ESCENAS['c1'] = (12.1, (80, 157, 296), (), (12, 34, 207, 237, 272, 332))
 ESCENAS['c2'] = (28.2, (132, 236, 432, 495, 660, 711, 767), (), (30, 145, 150, 177, 182, 208, 213, 250, 258, 266, 353, 606, 613, 620))
+ESCENAS['c3'] = (14.2, (93, 216, 300), (), (12, 70, 150, 236, 250, 254, 280))
 clave = int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1]
 dur, cortes, hipos, pops = ESCENAS[clave]
 N = int(dur * q)
@@ -211,6 +212,15 @@ if clave == 'c2':
     for k in range(9):  # pasos
         golpe(793 + k * 6, 0.22)
     tono(795, 300, 1100, 1.4, 0.07)
+
+if clave == 'c3':
+    tono(150, 300, 900, 1.2, 0.08)  # «anticipar»
+    golpe(153, 0.3)
+    for k in range(8):  # tictac
+        tono(250 + k * 6, 2000, 2000, 0.03, 0.09)
+    tono(318, 900, 220, 1.1, 0.13)  # baja la sorpresa
+    tono(382, 760, 180, 1.0, 0.13)  # bajan las cosquillas
+    golpe(414, 0.3)
 
 mezcla = voz + fondo * 0.85
 mezcla *= np.minimum(1, (dur - T(dur)) / 0.1)

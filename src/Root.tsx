@@ -27,6 +27,7 @@ import {Ingles2 as Hiccups2} from '../por-que/hipo/Ingles2';
 import {NATURALES} from '../por-que/Natural';
 import {Escena1 as Cosquillas1} from '../por-que/cosquillas/Escena1';
 import {Escena2 as Cosquillas2} from '../por-que/cosquillas/Escena2';
+import {Escena3 as Cosquillas3} from '../por-que/cosquillas/Escena3';
 import {Banner, Logo} from '../por-que/Canal';
 import {Miniatura as HipoMiniatura, PortadaFacebook as HipoPortadaFB} from '../por-que/hipo/Miniatura';
 
@@ -38,6 +39,7 @@ export const Root = () => (
     <Still id="HipoPortadaFacebook" component={HipoPortadaFB} width={1080} height={1920} />
     <Composition id="Cosquillas1" component={Cosquillas1} durationInFrames={363} fps={30} width={1080} height={1920} />
     <Composition id="Cosquillas2" component={Cosquillas2} durationInFrames={846} fps={30} width={1080} height={1920} />
+    <Composition id="Cosquillas3" component={Cosquillas3} durationInFrames={426} fps={30} width={1080} height={1920} />
     <Still id="CanalLogo" component={Logo} width={800} height={800} />
     <Still id="CanalBanner" component={Banner} width={2560} height={1440} />
     <Still id="HipoMiniatura" component={HipoMiniatura} width={1080} height={1920} />
