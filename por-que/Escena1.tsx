@@ -3,14 +3,10 @@ import {Rotulos, T, raya, rebote, tramo, type Bloque} from './comun';
 
 // Segundos sacados del audio (la voz empieza en 0,2).
 const BLOQUES: readonly Bloque[] = [
-  [['¿Alguna', 0.2], ['vez', 0.68]],
-  [['te', 0.84], ['has', 1.0], ['despertado,', 1.16]],
+  [['¿Alguna', 0.2], ['vez', 0.68], ['te', 0.84], ['has', 1.0], ['despertado,', 1.16]],
   [['has', 1.72], ['mirado', 1.96], ['el', 2.28], ['reloj', 2.36]],
-  [['y', 2.76], ['faltaban', 2.92]],
-  [['exactamente', 3.48]],
-  [['dos', 3.96], ['minutos', 4.12]],
-  [['para', 4.68], ['que', 4.76], ['sonara', 4.92]],
-  [['la', 5.4], ['alarma?', 5.56]],
+  [['y', 2.76], ['faltaban', 2.92], ['exactamente', 3.48], ['dos', 3.96], ['minutos', 4.12]],
+  [['para', 4.68], ['que', 4.76], ['sonara', 4.92], ['la', 5.4], ['alarma?', 5.56]],
 ];
 
 const DESPIERTA = 34; // "despertado"

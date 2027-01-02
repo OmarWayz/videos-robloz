@@ -5,13 +5,10 @@ import {Fondo, Ojo} from './Escena2';
 // Segundos sacados del audio (la voz empieza en 0,2).
 const BLOQUES: readonly Bloque[] = [
   [['En', 0.2], ['un', 0.52], ['experimento,', 0.68]],
-  [['cuando', 1.4], ['las', 1.72], ['personas', 1.8]],
-  [['esperaban', 2.36], ['despertar', 2.92]],
+  [['cuando', 1.4], ['las', 1.72], ['personas', 1.8], ['esperaban', 2.36], ['despertar', 2.92]],
   [['a', 3.48], ['una', 3.64], ['hora', 3.8], ['concreta,', 4.12]],
-  [['una', 4.76], ['hormona', 4.92]],
-  [['del', 5.48], ['estrés', 5.8]],
-  [['les', 6.12], ['empezó', 6.36], ['a', 6.76], ['subir', 6.92]],
-  [['una', 7.32], ['hora', 7.48], ['antes.', 7.8]],
+  [['una', 4.76], ['hormona', 4.92], ['del', 5.48], ['estrés', 5.8]],
+  [['les', 6.12], ['empezó', 6.36], ['a', 6.76], ['subir', 6.92], ['una', 7.32], ['hora', 7.48], ['antes.', 7.8]],
 ];
 
 /** Persona dormida, con la cabeza en (0,0). */

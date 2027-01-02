@@ -7,8 +7,7 @@ const BLOQUES: readonly Bloque[] = [
   [['Antes', 0.2], ['de', 0.6], ['despertar,', 0.76]],
   [['empieza', 1.32], ['a', 1.88], ['prepararse:', 1.96]],
   [['sube', 2.68], ['la', 3.0], ['temperatura', 3.16]],
-  [['y', 3.72], ['libera', 3.8], ['hormonas', 4.28]],
-  [['como', 4.84], ['el', 5.0], ['cortisol.', 5.08]],
+  [['y', 3.72], ['libera', 3.8], ['hormonas', 4.28], ['como', 4.84], ['el', 5.0], ['cortisol.', 5.08]],
 ];
 
 const Engranaje = ({x, y, r, color, giro}: {readonly x: number; readonly y: number; readonly r: number; readonly color: string; readonly giro: number}) => (

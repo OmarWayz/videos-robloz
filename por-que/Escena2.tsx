@@ -4,12 +4,9 @@ import {Rotulos, T, raya, rebote, tramo, type Bloque} from './comun';
 // Segundos sacados del audio (la voz empieza en 0,2).
 const BLOQUES: readonly Bloque[] = [
   [['No', 0.2], ['es', 0.52], ['magia.', 0.68]],
-  [['Tu', 1.16], ['cuerpo', 1.4], ['tiene', 1.72]],
-  [['un', 2.12], ['reloj', 2.28], ['interno.', 2.68]],
-  [['Si', 3.32], ['te', 3.56], ['acuestas', 3.72]],
-  [['y', 4.28], ['te', 4.36], ['levantas', 4.52]],
-  [['casi', 5.0], ['siempre', 5.24]],
-  [['a', 5.56], ['la', 5.72], ['misma', 5.8], ['hora,', 6.12]],
+  [['Tu', 1.16], ['cuerpo', 1.4], ['tiene', 1.72], ['un', 2.12], ['reloj', 2.28], ['interno.', 2.68]],
+  [['Si', 3.32], ['te', 3.56], ['acuestas', 3.72], ['y', 4.28], ['te', 4.36], ['levantas', 4.52]],
+  [['casi', 5.0], ['siempre', 5.24], ['a', 5.56], ['la', 5.72], ['misma', 5.8], ['hora,', 6.12]],
   [['aprende', 6.52], ['tu', 7.08], ['horario.', 7.32]],
 ];
 

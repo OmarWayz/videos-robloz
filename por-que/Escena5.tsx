@@ -4,10 +4,8 @@ import {Fondo, Ojo} from './Escena2';
 
 // Segundos sacados del audio (la voz empieza en 0,2).
 const BLOQUES: readonly Bloque[] = [
-  [['Así', 0.2], ['que', 0.6], ['tu', 0.68], ['cerebro', 0.92]],
-  [['no', 1.32], ['adivina:', 1.48]],
-  [['lleva', 1.96], ['la', 2.52], ['cuenta', 2.6]],
-  [['mientras', 2.92], ['duermes.', 3.32]],
+  [['Así', 0.2], ['que', 0.6], ['tu', 0.68], ['cerebro', 0.92], ['no', 1.32], ['adivina:', 1.48]],
+  [['lleva', 1.96], ['la', 2.52], ['cuenta', 2.6], ['mientras', 2.92], ['duermes.', 3.32]],
   [['¿Te', 4.3], ['ha', 4.44], ['pasado?', 4.6]],
   [['Cuéntalo', 5.52], ['en', 5.88], ['los', 5.96], ['comentarios', 6.12]],
   [['y', 6.68], ['comparte', 6.84], ['el', 7.32], ['video.', 7.48]],

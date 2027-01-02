@@ -30,7 +30,7 @@ export const Rotulos = ({bloques, talla = 118}: {readonly bloques: readonly Bloq
       {palabras.map(([texto, s], i) => {
         const actual = f >= en(s) && (i === palabras.length - 1 || f < en(palabras[i + 1][1]));
         return (
-          <div key={texto} style={{visibility: f >= en(s) ? 'visible' : 'hidden', transform: `scale(${rebote(f, en(s), 7)}) rotate(${actual ? -2 : 0}deg)`, padding: '0 20px', borderRadius: 18, lineHeight: 1.35, background: actual ? '#ffd23f' : 'transparent', color: actual ? T : '#fff', WebkitTextStroke: actual ? '0' : `14px ${T}`, paintOrder: 'stroke fill'}}>
+          <div key={`${indice}-${i}`} style={{visibility: f >= en(s) ? 'visible' : 'hidden', transform: `scale(${rebote(f, en(s), 7)}) rotate(${actual ? -2 : 0}deg)`, padding: '0 20px', borderRadius: 18, lineHeight: 1.35, background: actual ? '#ffd23f' : 'transparent', color: actual ? T : '#fff', WebkitTextStroke: actual ? '0' : `14px ${T}`, paintOrder: 'stroke fill'}}>
             {texto}
           </div>
         );
