@@ -72,26 +72,10 @@ const Zona = ({x, y, desde}: {readonly x: number; readonly y: number; readonly d
   );
 };
 
-// Mano que señala: la punta del índice está en (0, 0) y el brazo sale hacia arriba a la derecha.
-// `giro` dobla el índice desde su base: con él se hacen las cosquillas.
-const Dedo = ({giro = 0}: {readonly giro?: number}) => (
-  <g transform="rotate(35)">
-    {/* brazo y manga */}
-    <rect x={-40} y={-640} width={190} height={240} rx={60} fill={PIEL} {...raya} strokeWidth={14} />
-    <rect x={-62} y={-780} width={234} height={200} rx={40} fill="#e5484d" {...raya} strokeWidth={14} />
-    {/* palma */}
-    <path d="M-55 -300 C-70 -400 -30 -470 60 -470 C160 -470 215 -420 205 -320 L190 -250 H-50 Z" fill={PIEL} {...raya} strokeWidth={14} />
-    {/* tres dedos doblados */}
-    <rect x={42} y={-300} width={62} height={125} rx={31} fill={PIEL} {...raya} strokeWidth={14} />
-    <rect x={102} y={-305} width={60} height={112} rx={30} fill={PIEL} {...raya} strokeWidth={14} />
-    <rect x={158} y={-312} width={54} height={96} rx={27} fill={PIEL} {...raya} strokeWidth={14} />
-    {/* índice estirado */}
-    <g transform={`rotate(${giro} 0 -300)`}>
-    <rect x={-45} y={-340} width={90} height={340} rx={45} fill={PIEL} {...raya} strokeWidth={14} />
-    <path d="M-20 -32 Q0 -52 20 -32 M-26 -150 H26" fill="none" {...raya} strokeWidth={7} />
-    </g>
-    {/* pulgar */}
-    <path d="M-45 -400 C-110 -370 -135 -300 -105 -255 C-85 -230 -55 -245 -50 -275 C-45 -310 -20 -330 30 -335" fill={PIEL} {...raya} strokeWidth={14} />
+// Pluma que hace cosquillas: la punta suave queda en (0, 0) y se agita desde el cañón.
+const Cosquilleo = ({giro = 0}: {readonly giro?: number}) => (
+  <g transform={`translate(396 -336) rotate(${giro}) rotate(180) scale(1.2)`}>
+    <Pluma />
   </g>
 );
 
@@ -104,8 +88,8 @@ const Comienza = () => {
       <g transform={`translate(540 ${1180 + (toca ? Math.sin(f * 1.4) * 8 : 0)}) scale(${rebote(f, 0, 10) * 0.3 + 0.7})`}>
         <Cara risa={toca} />
       </g>
-      <g transform={`translate(${tramo(f, 40, 78, 1250, 720) + (toca ? Math.sin(f * 1.3) * 30 : 0)} ${tramo(f, 40, 78, 1900, 1560)})`}>
-        <Dedo giro={toca ? Math.sin(f * 1.3) * 22 : 0} />
+      <g transform={`translate(${tramo(f, 40, 78, 1250, 640)} ${tramo(f, 40, 78, 1900, 1660)})`}>
+        <Cosquilleo giro={toca ? Math.sin(f * 1.3) * 16 : Math.sin(f / 6) * 4} />
       </g>
       <Letrero texto="LA PIEL" y={1830} desde={30} ancho={520} />
     </>
@@ -167,8 +151,8 @@ const Receptores = () => {
             <circle r={36} cy={10} fill="#ffd23f" {...raya} />
           </g>
         ))}
-        <g transform={`translate(${tramo(f, 40, 66, 900, 560)} ${tramo(f, 40, 66, 1000, 1550) + (f >= 66 && f < 117 ? Math.abs(Math.sin(f / 4)) * -40 : 0) - tramo(f, 108, 120, 0, 1900)})`}>
-          <Dedo giro={f >= 66 ? Math.sin(f * 1.3) * 18 : 0} />
+        <g transform={`translate(${tramo(f, 40, 66, 900, 560)} ${tramo(f, 40, 66, 1000, 1640) + (f >= 66 && f < 117 ? Math.abs(Math.sin(f / 4)) * -18 : 0) - tramo(f, 108, 120, 0, 1900)})`}>
+          <Cosquilleo giro={f >= 66 ? Math.sin(f * 1.3) * 14 : 0} />
         </g>
       </g>
       {envia ? (
@@ -216,7 +200,7 @@ const Inesperado = () => {
       </g>
       {roce ? (
         <g transform={`translate(${tramo(f, 54, 70, 1300, 780) + Math.sin(f / 3) * 50} ${1650 + Math.cos(f / 3) * 30})`}>
-          <Pluma />
+          <g transform={`rotate(${Math.sin(f * 1.2) * 18} 300 -260)`}><Pluma /></g>
         </g>
       ) : null}
       {susto ? [[200, 850, '!'], [880, 820, '?'], [170, 1700, '?'], [930, 1250, '!']].map(([x, y, s], i) => (
@@ -284,7 +268,7 @@ const Escapar = () => {
         <Miembro d={`M130 270 L330 ${300 + paso * 0.6}`} color={PIEL} />
         <g transform="scale(0.85)"><Cara risa cuerpo={false} /></g>
       </g>
-      <g transform={`translate(${tramo(f, 10, 72, -250, 520) + Math.sin(f) * 20} 1480)`}>
+      <g transform={`translate(${tramo(f, 10, 72, -250, 520) + Math.sin(f) * 20} 1480) rotate(${Math.sin(f * 1.2) * 20} 150 -130)`}>
         <Pluma />
       </g>
       {[0, 1, 2].map((i) => <path key={i} d={`M${60 + huye * 300} ${1000 + i * 190} h${180}`} stroke="#fff" strokeWidth={26} strokeLinecap="round" opacity={huye > 0 ? 0.8 : 0} />)}
