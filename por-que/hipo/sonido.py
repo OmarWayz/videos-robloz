@@ -8,6 +8,7 @@ azar = np.random.default_rng(7)
 # por escena: duración, cambios de plano (fotograma), hipos (fotograma), pops (fotograma)
 ESCENAS = {
     1: (11.5, (96, 152, 194, 249), (12, 42, 72, 146, 236), (297,)),
+    2: (12.7, (117, 204, 243), (), (4, 20, 36, 52, 207, 277, 325)),
 }
 dur, cortes, hipos, pops = ESCENAS[int(sys.argv[1])]
 N = int(dur * q)
