@@ -78,7 +78,7 @@ const Solo = () => {
         <text y={45} textAnchor="middle" fontFamily="Anton" fontSize={120} fill={T}>TÚ MISMO</text>
       </g>
       <Grande x={890} y={960} talla={190} texto="…" desde={80} color="#fff" />
-      <Grande x={540} y={1840} talla={200} texto="¡NADA!" desde={115} color="#fff" />
+      <Grande x={800} y={1600} talla={170} texto="¡NADA!" desde={115} color="#fff" />
     </>
   );
 };
