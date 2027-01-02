@@ -21,9 +21,11 @@ import {Escena1 as Hipo1} from '../por-que/hipo/Escena1';
 import {Escena2 as Hipo2} from '../por-que/hipo/Escena2';
 import {Escena3 as Hipo3} from '../por-que/hipo/Escena3';
 import {Escena4 as Hipo4} from '../por-que/hipo/Escena4';
+import {Escena5 as Hipo5} from '../por-que/hipo/Escena5';
 
 export const Root = () => (
   <>
+    <Composition id="Hipo5" component={Hipo5} durationInFrames={388} fps={30} width={1080} height={1920} />
     <Composition id="Hipo4" component={Hipo4} durationInFrames={394} fps={30} width={1080} height={1920} />
     <Composition id="Hipo3" component={Hipo3} durationInFrames={450} fps={30} width={1080} height={1920} />
     <Composition id="Hipo2" component={Hipo2} durationInFrames={381} fps={30} width={1080} height={1920} />
