@@ -66,6 +66,16 @@ if clave in FANTASMA:
     u = T(0.25)
     pon(FANTASMA[clave] / 30, 0.35 * np.sin(6.283 * 80 * u) * np.exp(-u * 16))
 
+# tragos de agua: "glu, glu, glu"
+TRAGOS = {'1en': (121, 130, 139, 147)}  # fotogramas
+for f in TRAGOS.get(clave, ()):
+    u = T(0.17)
+    tono = 220 + 520 * (u / 0.17) ** 1.5  # burbuja que sube
+    fase = 6.283 * np.cumsum(tono) / q
+    pon(f / 30, 0.36 * np.sin(fase) * np.sin(3.1416 * u / 0.17) ** 0.6)
+    u = T(0.05)
+    pon(f / 30, 0.08 * np.convolve(azar.standard_normal(len(u)), np.ones(30) / 30, "same") * 3 * np.exp(-u * 60))
+
 mezcla = voz + fondo * 0.85
 mezcla *= np.minimum(1, (dur - T(dur)) / 0.1)
 sf.write(sys.argv[3], mezcla * min(1, 0.89 / np.abs(mezcla).max()), q)
