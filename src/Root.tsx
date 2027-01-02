@@ -15,9 +15,11 @@ import {Escena1 as PorQue1} from '../por-que/Escena1';
 import {Escena2 as PorQue2} from '../por-que/Escena2';
 import {Escena3 as PorQue3} from '../por-que/Escena3';
 import {Escena4 as PorQue4} from '../por-que/Escena4';
+import {Escena5 as PorQue5} from '../por-que/Escena5';
 
 export const Root = () => (
   <>
+    <Composition id="PorQue5" component={PorQue5} durationInFrames={270} fps={30} width={1080} height={1920} />
     <Composition id="PorQue4" component={PorQue4} durationInFrames={252} fps={30} width={1080} height={1920} />
     <Composition id="PorQue3" component={PorQue3} durationInFrames={186} fps={30} width={1080} height={1920} />
     <Composition id="PorQue2" component={PorQue2} durationInFrames={249} fps={30} width={1080} height={1920} />
