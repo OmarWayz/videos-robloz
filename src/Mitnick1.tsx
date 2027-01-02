@@ -63,11 +63,34 @@ const Telefono = () => {
 // Bocadillo de lo que hacía: [texto, x, y, fotograma]
 const BOCADILLOS: readonly (readonly [string, number, number, number])[] = [['❓', 190, 470, 167], ['👂', 870, 400, 193], ['🤝', 850, 720, 222]];
 
+// El niño llega por la acera (dos saltitos) y de un impulso sube al escalón.
+const LLEGA = 34;
+const SUBE = 56;
+const Nino = () => {
+  const f = useCurrentFrame();
+  const andando = f < LLEGA;
+  const x = andando ? entre(f, 0, LLEGA, -520, -210) : entre(f, LLEGA, SUBE, -210, 0);
+  const paso = andando ? Math.abs(Math.sin((f / LLEGA) * Math.PI * 3)) : 0;
+  const salto = f >= LLEGA && f < SUBE ? Math.sin(((f - LLEGA) / (SUBE - LLEGA)) * Math.PI) : 0;
+  const suelo = andando ? 75 : entre(f, LLEGA, SUBE, 75, 0);
+  const y = suelo - paso * 38 - salto * 130;
+  const giro = andando ? Math.sin((f / LLEGA) * Math.PI * 6) * 2.2 : salto * 5;
+  const golpe = f >= SUBE && f < SUBE + 10 ? Math.sin(((f - SUBE) / 10) * Math.PI) : 0; // aterrizaje
+  const respira = f > SUBE + 10 ? Math.sin((f - SUBE) / 9) * 0.006 : 0;
+  return (
+    <>
+      <div style={{position: 'absolute', left: 560 + x - 150, top: 1775 + suelo - 30, width: 300, height: 60, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(0,0,0,.55), transparent)', opacity: entre(f, LLEGA, SUBE, 1, 0)}} />
+      <Img src={staticFile('imagenes/autobus_nino.png')} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, objectFit: 'cover', transformOrigin: '560px 1770px', transform: `translate(${x}px, ${y}px) rotate(${giro}deg) scale(${1 + golpe * 0.025}, ${1 - golpe * 0.04 + respira})`}} />
+    </>
+  );
+};
+
 const Autobus = () => {
   const f = useCurrentFrame(); // empieza en el segundo 5,45
   return (
     <AbsoluteFill>
-      <Camara src="autobus" desde={[0.52, 0.42, 1.04]} hasta={[0.56, 0.4, 1.4]}>
+      <Camara src="autobus_fondo" desde={[0.52, 0.42, 1.04]} hasta={[0.56, 0.4, 1.4]}>
+        <Nino />
         <Luz x={0.68} y={0.41} r={entre(f, 70, 90, 60, 170)} color="#fff2b0" fuerza={entre(f, 70, 85) * (0.55 + 0.3 * Math.sin(f / 4))} />
         <Luz x={0.18} y={0.42} r={230} color="#ffb040" fuerza={0.35 + 0.1 * Math.sin(f / 7)} />
         {f >= 75 ? [0, 1, 2, 3, 4].map((i) => {
