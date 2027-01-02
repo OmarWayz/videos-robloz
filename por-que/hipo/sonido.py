@@ -16,6 +16,8 @@ ESCENAS = {
 # versión en inglés
 ESCENAS['1en'] = (9.86, (58, 116, 151, 215), (7, 25, 43, 110, 200), (255,))
 ESCENAS['2en'] = (10.3, (100, 180, 216), (), (2, 16, 29, 43, 242, 278))
+# las cosquillas
+ESCENAS['c1'] = (12.1, (80, 157, 296), (), (12, 34, 207, 237, 272, 332))
 clave = int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1]
 dur, cortes, hipos, pops = ESCENAS[clave]
 N = int(dur * q)
@@ -159,6 +161,16 @@ if clave == 5:
     golpe(353, 0.4)
     for i, hz in enumerate((523, 659, 784, 1047)):  # fanfarria
         nota((356 + i * 4) / 30, hz, 0.5, 0.12)
+
+if clave == 'c1':
+    for i in range(14):  # risitas
+        tono(89 + i * 4.5, 620 + 90 * (i % 3), 420 + 60 * (i % 3), 0.11, 0.09)
+    for i in range(3):  # grillos: no pasa nada
+        for k in range(4):
+            tono(237 + i * 16 + k * 1.5, 4200, 4200, 0.03, 0.06)
+    golpe(296, 0.4)
+    for i, hz in enumerate((784, 988, 1175, 1568)):  # se enciende la idea
+        nota((332 + i * 2) / 30, hz, 0.7, 0.13)
 
 mezcla = voz + fondo * 0.85
 mezcla *= np.minimum(1, (dur - T(dur)) / 0.1)

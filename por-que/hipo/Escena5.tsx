@@ -30,7 +30,7 @@ const Cartel = ({texto, color}: {readonly texto: string; readonly color: string}
 };
 
 /** Brazo con su mano: primero el contorno, luego la manga. */
-const Brazo = ({d, manga, mano}: {readonly d: string; readonly manga: string; readonly mano: readonly [number, number]}) => (
+export const Brazo = ({d, manga, mano}: {readonly d: string; readonly manga: string; readonly mano: readonly [number, number]}) => (
   <>
     <path d={d} fill="none" stroke={T} strokeWidth={124} strokeLinecap="round" />
     <path d={d} fill="none" stroke={manga} strokeWidth={100} strokeLinecap="round" />
@@ -53,7 +53,7 @@ const OtraPregunta = () => {
 };
 
 /** Persona de medio cuerpo que se ríe o se queda seria. */
-const Cara = ({risa}: {readonly risa: boolean}) => {
+export const Cara = ({risa}: {readonly risa: boolean}) => {
   const f = useCurrentFrame();
   return (
     <g transform={risa ? `translate(${Math.sin(f * 1.6) * 16} ${Math.abs(Math.sin(f * 0.9)) * -28}) rotate(${Math.sin(f / 3) * 7})` : ''}>
@@ -76,7 +76,7 @@ const Cara = ({risa}: {readonly risa: boolean}) => {
   );
 };
 
-const Pluma = () => (
+export const Pluma = () => (
   <g>
     <path d="M0 0 C60 -150 220 -260 330 -280 C320 -170 210 -40 0 0 Z" fill="#fff" {...raya} />
     <path d="M-60 40 C60 -40 180 -150 310 -260" fill="none" {...raya} />
