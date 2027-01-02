@@ -41,7 +41,7 @@ const Torre = ({x, alto, color, pico, desde}: {readonly x: number; readonly alto
 );
 
 const Cupula = () => (
-  <g transform="translate(640 1290) scale(0.82) translate(-640 -1290)">
+  <g transform="translate(640 1290) scale(0.74) translate(-640 -1290)">
   <Brota x={640} y={1290} desde={24}>
     <rect x={-190} y={-430} width={380} height={430} fill="#f6e3b0" {...raya} />
     <g transform="translate(0 -30)"><Ventanas ancho={340} alto={380} col={4} fil={3} /></g>
