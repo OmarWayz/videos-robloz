@@ -58,7 +58,7 @@ for f in pops:
     pon(f / 30, 0.22 * np.sin(6.283 * (300 * u + 2500 * u * u)) * np.exp(-u * 30))
 
 # el fantasma: un "uuUUuh" que tiembla, justo cuando aparece
-FANTASMA = {'1en': 172}  # fotograma
+FANTASMA = {'1en': 172, 1: 213}  # fotograma
 if clave in FANTASMA:
     u = T(1.4)
     tono = np.interp(u, [0, 0.35, 0.8, 1.4], [300, 620, 560, 260]) * (1 + 0.06 * np.sin(6.283 * 6.5 * u))
@@ -68,7 +68,7 @@ if clave in FANTASMA:
     pon(FANTASMA[clave] / 30, 0.35 * np.sin(6.283 * 80 * u) * np.exp(-u * 16))
 
 # tragos de agua: "glu, glu, glu"
-TRAGOS = {'1en': (121, 130, 139, 147)}  # fotogramas
+TRAGOS = {'1en': (121, 130, 139, 147), 1: (158, 167, 176, 185), 4: (90, 99)}  # fotogramas
 for f in TRAGOS.get(clave, ()):
     u = T(0.17)
     tono = 220 + 520 * (u / 0.17) ** 1.5  # burbuja que sube
@@ -78,7 +78,7 @@ for f in TRAGOS.get(clave, ()):
     pon(f / 30, 0.08 * np.convolve(azar.standard_normal(len(u)), np.ones(30) / 30, "same") * 3 * np.exp(-u * 60))
 
 # aguantar la respiración: toma aire, el corazón late y la presión sube
-AGUANTA = {'1en': (58, 110)}  # fotogramas: toma aire, hipo
+AGUANTA = {'1en': (58, 110), 1: (96, 146)}  # fotogramas: toma aire, hipo
 if clave in AGUANTA:
     ini, fin = AGUANTA[clave]
     u = T(0.5)
@@ -95,7 +95,8 @@ if clave in AGUANTA:
     pon(ini / 30 + 0.4, 0.07 * np.sin(fase) * (u / largo) * np.minimum(1, (largo - u) * 20))
 
 # respiración: (fotograma, True si toma aire)
-RESPIRA = {'2en': ((101, True), (121, False), (141, True), (161, False))}
+RESPIRA = {'2en': ((101, True), (121, False), (141, True), (161, False)),
+           2: ((118, True), (138, False), (158, True), (178, False), (325, True), (345, False))}
 for f, toma in RESPIRA.get(clave, ()):
     u = T(0.6)
     ruido = azar.standard_normal(len(u))
@@ -103,10 +104,61 @@ for f, toma in RESPIRA.get(clave, ()):
     ruido = np.convolve(ruido, np.ones(ancho) / ancho, "same") - np.convolve(ruido, np.ones(60) / 60, "same")
     pon(f / 30, (0.16 if toma else 0.2) * ruido * np.sin(3.1416 * u / 0.6) ** 1.5)
 # campanitas al presentar al protagonista
-CAMPANA = {'2en': 183}
+CAMPANA = {'2en': 183, 2: 207, 1: 279, 4: 261, 5: 2}
 if clave in CAMPANA:
     for i, hz in enumerate((784, 988, 1175, 1568)):
         nota(CAMPANA[clave] / 30 + i * 0.07, hz, 0.7, 0.13)
+
+
+
+# --- efectos para llamar la atención (versión en español) ---
+def golpe(f, g=0.45):  # impacto grave
+    u = T(0.4)
+    fase = 6.283 * np.cumsum(45 + 110 * np.exp(-u * 18)) / q
+    pon(f / 30, g * np.sin(fase) * np.exp(-u * 9))
+    u = T(0.08)
+    pon(f / 30, g * 0.25 * azar.standard_normal(len(u)) * np.exp(-u * 60))
+
+
+def soplo(f, d, g, ancho):  # ráfaga de aire o burbujeo
+    u = T(d)
+    ruido = azar.standard_normal(len(u))
+    ruido = np.convolve(ruido, np.ones(ancho) / ancho, "same") - np.convolve(ruido, np.ones(50) / 50, "same")
+    pon(f / 30, g * ruido * np.sin(3.1416 * u / d) ** 1.5)
+
+
+def tono(f, desde, hasta, d, g):  # silbido que sube o baja
+    u = T(d)
+    fase = 6.283 * np.cumsum(desde + (hasta - desde) * u / d) / q
+    pon(f / 30, g * np.sin(fase) * np.sin(3.1416 * u / d) ** 0.7)
+
+
+if clave == 2:  # misterio
+    for i, hz in enumerate((440, 415, 392, 370)):
+        nota(0.15 + i * 0.28, hz, 0.6, 0.1)
+if clave == 3:
+    golpe(85)  # ¡sin avisar!
+    soplo(171, 0.7, 0.35, 4)  # ¡fffh!
+    golpe(306, 0.55)  # ¡plaf!
+    tono(368, 250, 700, 1.3, 0.08)  # tensión antes del hipo
+    golpe(412, 0.5)
+if clave == 4:
+    for f in (17, 26, 35, 44):  # mordiscos
+        soplo(f, 0.09, 0.4, 2)
+    soplo(50, 1.1, 0.12, 2)  # gas del refresco
+    tono(132, 300, 760, 0.35, 0.16)  # cambio de emoción
+    golpe(168, 0.35)
+    golpe(190, 0.35)
+if clave == 5:
+    golpe(2)
+    for i in range(14):  # risitas
+        tono(99 + i * 5, 620 + 90 * (i % 3), 420 + 60 * (i % 3), 0.11, 0.09)
+    for i in range(3):  # grillos: no pasa nada
+        for k in range(4):
+            tono(217 + i * 14 + k * 1.5, 4200, 4200, 0.03, 0.06)
+    golpe(353, 0.4)
+    for i, hz in enumerate((523, 659, 784, 1047)):  # fanfarria
+        nota((356 + i * 4) / 30, hz, 0.5, 0.12)
 
 mezcla = voz + fondo * 0.85
 mezcla *= np.minimum(1, (dur - T(dur)) / 0.1)
