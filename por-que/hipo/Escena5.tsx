@@ -2,7 +2,9 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remoti
 import {Rotulos, T, raya, rebote, tramo, type Bloque} from '../comun';
 import {Fondo, Ojo} from '../Escena2';
 
-// Segundos sacados del audio (la voz empieza en 0,2).
+// Segundos sacados del audio, más el segundo del cartel inicial.
+const INTRO = 30;
+const decir = (b: Bloque): Bloque => b.map(([t, s]) => [t, s + 1] as const);
 const BLOQUES: readonly Bloque[] = [
   [['Pero', 0.2], ['espera…', 0.68]],
   [['si', 1.27], ['otra', 1.32], ['persona', 1.56]],
@@ -11,12 +13,44 @@ const BLOQUES: readonly Bloque[] = [
   [['de', 4.04], ['reír.', 4.2]],
   [['Si', 4.91], ['lo', 4.92], ['intentas', 5.08], ['tú,', 5.64]],
   [['casi', 6.2], ['no', 6.44], ['pasa', 6.6], ['nada.', 6.92]],
-  [['¿Por', 8.07], ['qué', 8.15], ['no', 8.3], ['podemos', 8.4]],
-  [['hacernos', 8.68], ['cosquillas', 9.08]],
-  [['a', 9.72], ['nosotros', 9.8], ['mismos?', 10.2]],
+  // la pregunta se queda entera en pantalla
+  [['¿Por', 8.07], ['qué', 8.15], ['no', 8.3], ['podemos', 8.4], ['hacernos', 8.68], ['cosquillas', 9.08], ['a', 9.72], ['nosotros', 9.8], ['mismos?', 10.2]],
   [['Te', 10.88], ['lo', 10.92], ['cuento', 11.0], ['en', 11.32]],
   [['el', 11.4], ['próximo', 11.48], ['episodio.', 12.12]],
-];
+].map((b) => decir(b as unknown as Bloque));
+
+const Cartel = ({texto, color}: {readonly texto: string; readonly color: string}) => {
+  const f = useCurrentFrame();
+  return (
+    <g transform={`translate(540 680) rotate(-3) scale(${rebote(f, 2, 10)})`}>
+      <rect x={-380} y={-100} width={760} height={200} rx={45} fill={color} {...raya} strokeWidth={14} />
+      <text y={48} textAnchor="middle" fontFamily="Anton" fontSize={125} fill={T}>{texto}</text>
+    </g>
+  );
+};
+
+/** Brazo con su mano: primero el contorno, luego la manga. */
+const Brazo = ({d, manga, mano}: {readonly d: string; readonly manga: string; readonly mano: readonly [number, number]}) => (
+  <>
+    <path d={d} fill="none" stroke={T} strokeWidth={124} strokeLinecap="round" />
+    <path d={d} fill="none" stroke={manga} strokeWidth={100} strokeLinecap="round" />
+    <circle cx={mano[0]} cy={mano[1]} r={66} fill="#f2b48a" {...raya} strokeWidth={12} />
+  </>
+);
+
+const OtraPregunta = () => {
+  const f = useCurrentFrame();
+  return (
+    <>
+      <Fondo color="#3b3f8f" rayo="#474ca3" />
+      <g transform={`translate(540 960) rotate(-4) scale(${rebote(f, 0, 12)})`}>
+        <rect x={-440} y={-300} width={880} height={600} rx={60} fill="#ffd23f" {...raya} strokeWidth={18} />
+        <text y={-50} textAnchor="middle" fontFamily="Anton" fontSize={190} fill={T}>Y OTRA</text>
+        <text y={200} textAnchor="middle" fontFamily="Anton" fontSize={170} fill={T}>PREGUNTA…</text>
+      </g>
+    </>
+  );
+};
 
 /** Persona de medio cuerpo que se ríe o se queda seria. */
 const Cara = ({risa}: {readonly risa: boolean}) => {
@@ -71,9 +105,11 @@ const Otro = () => {
         <Cara risa={f >= 38} />
       </g>
       <g transform={`translate(${tramo(f, 14, 38, 1300, 720) + (f >= 38 ? Math.sin(f * 1.2) * 45 : 0)} ${1500 + (f >= 38 ? Math.cos(f * 1.2) * 25 : 0)})`}>
+        <Brazo d="M560 380 Q300 300 -40 50" manga="#e5484d" mano={[-40, 45]} />
         <Pluma />
       </g>
-      {f >= 60 ? [[200, 760, 60], [860, 800, 70], [170, 1420, 84], [540, 690, 96]].map(([x, y, d]) => (
+      <Cartel texto="OTRA PERSONA" color="#fff" />
+      {f >= 60 ? [[170, 900, 60], [900, 930, 70], [160, 1420, 84], [930, 1300, 96]].map(([x, y, d]) => (
         <text key={d} x={x} y={y} textAnchor="middle" fontFamily="Anton" fontSize={130 * rebote(f, d, 9)} fill="#ffd23f" stroke={T} strokeWidth={18} paintOrder="stroke" transform={`rotate(${Math.sin((f + d) / 4) * 14} ${x} ${y - 50})`}>¡JA!</text>
       )) : null}
     </>
@@ -87,12 +123,13 @@ const Solo = () => {
       <Fondo color="#4a5a75" rayo="#556685" />
       <g transform="translate(540 1150)">
         <Cara risa={false} />
-        <g transform={`translate(${120 + Math.sin(f * 0.8) * 40} ${430 + Math.cos(f * 0.8) * 18})`}>
+        <Brazo d={`M-215 390 Q-470 720 ${-175 + Math.sin(f * 0.8) * 40} ${640 + Math.cos(f * 0.8) * 18}`} manga="#7cc95a" mano={[-175 + Math.sin(f * 0.8) * 40, 640 + Math.cos(f * 0.8) * 18]} />
+        <g transform={`translate(${-140 + Math.sin(f * 0.8) * 40} ${610 + Math.cos(f * 0.8) * 18})`}>
           <Pluma />
-          <circle cx={-55} cy={40} r={62} fill="#f2b48a" {...raya} />
         </g>
       </g>
-      {f >= 43 ? <text x={850} y={820} textAnchor="middle" fontFamily="Anton" fontSize={190 * rebote(f, 43, 10)} fill="#fff" stroke={T} strokeWidth={20} paintOrder="stroke">…</text> : null}
+      <Cartel texto="TÚ MISMO" color="#ffd23f" />
+      {f >= 43 ? <text x={890} y={950} textAnchor="middle" fontFamily="Anton" fontSize={190 * rebote(f, 43, 10)} fill="#fff" stroke={T} strokeWidth={20} paintOrder="stroke">…</text> : null}
     </>
   );
 };
@@ -102,7 +139,7 @@ const Pregunta = () => {
   return (
     <>
       <Fondo color="#7a4fc9" rayo="#8d63da" />
-      <g transform={`translate(540 ${1150 + Math.sin(f / 7) * 18}) scale(${rebote(f, 0, 12)})`}>
+      <g transform={`translate(540 ${1450 + Math.sin(f / 7) * 18}) scale(${rebote(f, 0, 12) * 0.75})`}>
         <path d="M-40 250 C-200 300 -380 220 -350 80 C-470 0 -420 -200 -280 -200 C-270 -340 -60 -380 10 -280 C100 -380 320 -330 310 -190 C450 -170 470 30 350 90 C390 240 180 320 60 250 Z" fill="#ff9fb8" {...raya} strokeWidth={14} />
         <path d="M0 -270 C-40 -200 40 -160 0 -90 M-300 -80 C-230 -130 -180 -60 -220 -10 M300 -70 C220 -120 180 -50 230 0" fill="none" stroke="#d9678a" strokeWidth={14} strokeLinecap="round" />
         <Ojo x={-85} y={0} r={48} dx={Math.sin(f / 9) * 12} />
@@ -110,7 +147,7 @@ const Pregunta = () => {
         <path d="M-55 125 Q0 100 55 125" fill="none" {...raya} />
         <g transform={`translate(330 ${300 + Math.sin(f / 4) * 30}) rotate(${Math.sin(f / 5) * 12}) scale(0.9)`}><Pluma /></g>
       </g>
-      {[[200, 780, 10], [880, 760, 22], [180, 1580, 34]].map(([x, y, d]) => (
+      {[[140, 1250, 10], [940, 1230, 22], [140, 1780, 34]].map(([x, y, d]) => (
         <text key={d} x={x} y={y} textAnchor="middle" fontFamily="Anton" fontSize={210 * rebote(f, d, 10)} fill="#ffd23f" stroke={T} strokeWidth={22} paintOrder="stroke" transform={`rotate(${Math.sin((f + d) / 6) * 12} ${x} ${y - 70})`}>?</text>
       ))}
     </>
@@ -137,7 +174,7 @@ const Proximo = () => {
   );
 };
 
-const PLANOS = [[Espera, 0, 31], [Otro, 31, 144], [Solo, 144, 238], [Pregunta, 238, 323], [Proximo, 323, 388]] as const;
+const PLANOS = [[OtraPregunta, 0, INTRO], [Espera, INTRO, 61], [Otro, 61, 174], [Solo, 174, 268], [Pregunta, 268, 353], [Proximo, 353, 418]] as const;
 
 export const Escena5 = () => (
   <AbsoluteFill style={{backgroundColor: T}}>
