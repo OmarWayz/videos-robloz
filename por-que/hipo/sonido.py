@@ -76,6 +76,23 @@ for f in TRAGOS.get(clave, ()):
     u = T(0.05)
     pon(f / 30, 0.08 * np.convolve(azar.standard_normal(len(u)), np.ones(30) / 30, "same") * 3 * np.exp(-u * 60))
 
+# aguantar la respiración: toma aire, el corazón late y la presión sube
+AGUANTA = {'1en': (85, 113)}  # fotogramas: toma aire, hipo
+if clave in AGUANTA:
+    ini, fin = AGUANTA[clave]
+    u = T(0.5)
+    ruido = azar.standard_normal(len(u))
+    ruido = np.convolve(ruido, np.ones(3) / 3, "same") - np.convolve(ruido, np.ones(25) / 25, "same")
+    pon(ini / 30 - 0.05, 0.28 * ruido * (u / 0.5) ** 1.5 * np.minimum(1, (0.5 - u) * 25))
+    for k in range(3):  # latidos
+        for d, g in ((0, 0.4), (0.13, 0.28)):
+            v = T(0.12)
+            pon(ini / 30 + 0.45 + k * 0.28 + d, g * np.sin(6.283 * 75 * v) * np.exp(-v * 28))
+    largo = (fin - ini) / 30 - 0.4
+    u = T(largo)
+    fase = 6.283 * np.cumsum(260 + 520 * (u / largo) ** 2) / q
+    pon(ini / 30 + 0.4, 0.07 * np.sin(fase) * (u / largo) * np.minimum(1, (largo - u) * 20))
+
 mezcla = voz + fondo * 0.85
 mezcla *= np.minimum(1, (dur - T(dur)) / 0.1)
 sf.write(sys.argv[3], mezcla * min(1, 0.89 / np.abs(mezcla).max()), q)
