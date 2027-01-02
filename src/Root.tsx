@@ -12,9 +12,11 @@ import {Escena8} from './Escena8';
 import {Mitnick1} from './Mitnick1';
 import {Muestra} from '../por-que/Muestra';
 import {Escena1 as PorQue1} from '../por-que/Escena1';
+import {Escena2 as PorQue2} from '../por-que/Escena2';
 
 export const Root = () => (
   <>
+    <Composition id="PorQue2" component={PorQue2} durationInFrames={249} fps={30} width={1080} height={1920} />
     <Composition id="PorQue1" component={PorQue1} durationInFrames={186} fps={30} width={1080} height={1920} />
     <Composition id="PorQueMuestra" component={Muestra} durationInFrames={210} fps={30} width={1080} height={1920} />
     <Composition id="Mitnick1" component={Mitnick1} durationInFrames={441} fps={30} width={1080} height={1920} />
