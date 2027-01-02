@@ -20,25 +20,27 @@ export const Miniatura = () => {
     });
   }, [espera]);
   return (
-    <AbsoluteFill style={{backgroundColor: '#6a3fc0'}}>
+    <AbsoluteFill style={{backgroundColor: '#ff3d57'}}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
-        <g transform="translate(540 1180)">
-          {Array.from({length: 18}, (_, i) => <path key={i} d="M0 0 L-150 -1900 L150 -1900 Z" transform={`rotate(${i * 20})`} fill="#8d63da" />)}
-          <circle r={500} fill="#ffd23f" opacity={0.35} />
+        <g transform="translate(540 1080)">
+          {Array.from({length: 24}, (_, i) => <path key={i} d="M0 0 L-180 -2100 L180 -2100 Z" transform={`rotate(${i * 15})`} fill={i % 2 ? '#ff7a2f' : '#ff3d57'} />)}
+          <circle r={640} fill="#ffd23f" opacity={0.45} />
+          <circle r={440} fill="#ffd23f" opacity={0.65} />
         </g>
-        <g transform="translate(540 1180) scale(1.15)">
+        {/* cara muy grande, que se lea en pequeño */}
+        <g transform="translate(540 1160) rotate(-6) scale(1.38)">
           <Persona boca="hic" />
         </g>
-        <g transform="translate(790 1585) rotate(-10) scale(0.6)">
+        <g transform="translate(820 1700) rotate(-12) scale(0.6)">
           <Diafragma cara="susto" />
         </g>
-        <g transform="translate(265 1610) rotate(-14)">
-          <text textAnchor="middle" fontFamily="Anton" fontSize={230} fill="#ffd23f" stroke={T} strokeWidth={32} strokeLinejoin="round" paintOrder="stroke">¡HIC!</text>
+        <g transform="translate(300 1730) rotate(-12)">
+          <text textAnchor="middle" fontFamily="Anton" fontSize={270} fill="#fff" stroke={T} strokeWidth={42} strokeLinejoin="round" paintOrder="stroke">¡HIC!</text>
         </g>
-        {[-1, 1].map((l) => <path key={l} d={`M${540 + l * 360} 1080 q${l * 60} 100 ${l * 10} 220 M${540 + l * 430} 1040 q${l * 80} 140 ${l * 10} 300`} fill="none" stroke="#fff" strokeWidth={24} strokeLinecap="round" />)}
+        {[-1, 1].map((l) => <path key={l} d={`M${540 + l * 430} 960 q${l * 60} 110 ${l * 5} 240 M${540 + l * 495} 910 q${l * 80} 160 ${l * 5} 330`} fill="none" stroke="#fff" strokeWidth={28} strokeLinecap="round" />)}
       </svg>
-      <Linea y={280} talla={165} texto="¿POR QUÉ" fondo="#fff" giro={-3} />
-      <Linea y={510} talla={175} texto="NOS DA HIPO?" fondo="#ffd23f" giro={2} />
+      <Linea y={260} talla={175} texto="¿POR QUÉ" fondo="#fff" giro={-4} />
+      <Linea y={500} talla={200} texto="TE DA HIPO?" fondo="#ffd23f" giro={2} />
     </AbsoluteFill>
   );
 };
