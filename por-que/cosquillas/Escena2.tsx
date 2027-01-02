@@ -88,8 +88,8 @@ const Comienza = () => {
       <g transform={`translate(540 ${1180 + (toca ? Math.sin(f * 1.4) * 8 : 0)}) scale(${rebote(f, 0, 10) * 0.3 + 0.7})`}>
         <Cara risa={toca} />
       </g>
-      <g transform={`translate(${tramo(f, 40, 78, 1250, 640)} ${tramo(f, 40, 78, 1900, 1660)})`}>
-        <Cosquilleo giro={toca ? Math.sin(f * 1.3) * 16 : Math.sin(f / 6) * 4} />
+      <g transform={`translate(${tramo(f, 40, 78, 1250, 630)} ${tramo(f, 40, 78, 1900, 1560)})`}>
+        <Cosquilleo giro={toca ? Math.sin(f * 1.3) * 11 : Math.sin(f / 6) * 4} />
       </g>
       <Letrero texto="LA PIEL" y={1830} desde={30} ancho={520} />
     </>
@@ -152,7 +152,7 @@ const Receptores = () => {
           </g>
         ))}
         <g transform={`translate(${tramo(f, 40, 66, 900, 560)} ${tramo(f, 40, 66, 1000, 1640) + (f >= 66 && f < 117 ? Math.abs(Math.sin(f / 4)) * -18 : 0) - tramo(f, 108, 120, 0, 1900)})`}>
-          <Cosquilleo giro={f >= 66 ? Math.sin(f * 1.3) * 14 : 0} />
+          <Cosquilleo giro={f >= 66 ? Math.sin(f * 1.3) * 9 : 0} />
         </g>
       </g>
       {envia ? (
