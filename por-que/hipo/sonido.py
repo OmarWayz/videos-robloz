@@ -13,9 +13,12 @@ ESCENAS = {
     4: (13.15, (46, 84, 106, 152, 213, 279), (168, 190), (8, 20, 32, 136, 261, 301, 333, 345, 357, 369)),
     5: (13.95, (30, 61, 174, 268, 353), (), (3, 34, 121, 131, 145, 157, 217, 278, 290, 302, 377)),
 }
-dur, cortes, hipos, pops = ESCENAS[int(sys.argv[1])]
+# versión en inglés
+ESCENAS['1en'] = (9.0, (78, 106, 138, 196), (10, 34, 59, 103, 182), (233,))
+clave = int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1]
+dur, cortes, hipos, pops = ESCENAS[clave]
 N = int(dur * q)
-inicio = {5: 1.2}.get(int(sys.argv[1]), 0.2)  # cuándo empieza la voz
+inicio = {5: 1.2}.get(clave, 0.2)  # cuándo empieza la voz
 voz = np.zeros(N)
 x, _ = sf.read(sys.argv[2])
 x = x[: N - int(inicio * q)]

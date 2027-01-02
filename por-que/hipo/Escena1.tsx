@@ -2,6 +2,7 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remoti
 import {Rotulos, T, raya, rebote, tramo, type Bloque} from '../comun';
 import {Fondo, Ojo} from '../Escena2';
 import {Hic, brinco} from './Hip';
+import {useTexto} from './idioma';
 import {Persona} from './Persona';
 
 // Segundos sacados del audio (la voz empieza en 0,2).
@@ -57,6 +58,7 @@ const Aguanta = () => {
 };
 
 const Bebe = () => {
+  const t = useTexto();
   const f = useCurrentFrame(); // empieza en 5,08 s
   const nivel = tramo(f, 5, 38, 1, 0.1);
   return (
@@ -73,13 +75,14 @@ const Bebe = () => {
       </g>
       {[0, 1, 2].map((i) => {
         const u = ((f + i * 8) % 24) / 24;
-        return <text key={i} x={800 + i * 55} y={1150 - u * 300} fontFamily="Anton" fontSize={70} fill="#fff" stroke={T} strokeWidth={10} paintOrder="stroke" opacity={Math.sin(u * Math.PI)}>GLU</text>;
+        return <text key={i} x={800 + i * 55} y={1150 - u * 300} fontFamily="Anton" fontSize={70} fill="#fff" stroke={T} strokeWidth={10} paintOrder="stroke" opacity={Math.sin(u * Math.PI)}>{t('GLU', 'GULP')}</text>;
       })}
     </>
   );
 };
 
 const Susto = () => {
+  const t = useTexto();
   const f = useCurrentFrame(); // empieza en 6,45 s
   const sale = rebote(f, 19, 10); // "asustándote"
   const golpe = f >= 24;
@@ -97,7 +100,7 @@ const Susto = () => {
         <Ojo x={60} y={-60} r={40} dx={-12} />
         <ellipse cy={55} rx={52} ry={66} fill={T} />
       </g>
-      {f >= 21 ? <text x={800} y={690} textAnchor="middle" fontFamily="Anton" fontSize={210} fill="#fff" stroke={T} strokeWidth={24} paintOrder="stroke" transform={`rotate(${8} 800 690)`}>¡BU!</text> : null}
+      {f >= 21 ? <text x={800} y={690} textAnchor="middle" fontFamily="Anton" fontSize={210} fill="#fff" stroke={T} strokeWidth={24} paintOrder="stroke" transform={`rotate(${8} 800 690)`}>{t('¡BU!', 'BOO!')}</text> : null}
     </>
   );
 };
@@ -133,7 +136,7 @@ const Dentro = () => {
   );
 };
 
-const PLANOS = [[Empieza, 0, 96], [Aguanta, 96, 152], [Bebe, 152, 194], [Susto, 194, 249], [Dentro, 249, 345]] as const;
+export const PLANOS = [[Empieza, 0, 96], [Aguanta, 96, 152], [Bebe, 152, 194], [Susto, 194, 249], [Dentro, 249, 345]] as const;
 
 export const Escena1 = () => (
   <AbsoluteFill style={{backgroundColor: T}}>

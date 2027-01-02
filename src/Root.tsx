@@ -22,10 +22,12 @@ import {Escena2 as Hipo2} from '../por-que/hipo/Escena2';
 import {Escena3 as Hipo3} from '../por-que/hipo/Escena3';
 import {Escena4 as Hipo4} from '../por-que/hipo/Escena4';
 import {Escena5 as Hipo5} from '../por-que/hipo/Escena5';
+import {Ingles1 as Hiccups1} from '../por-que/hipo/Ingles1';
 import {Miniatura as HipoMiniatura} from '../por-que/hipo/Miniatura';
 
 export const Root = () => (
   <>
+    <Composition id="Hiccups1" component={Hiccups1} durationInFrames={270} fps={30} width={1080} height={1920} />
     <Still id="HipoMiniatura" component={HipoMiniatura} width={1080} height={1920} />
     <Composition id="Hipo5" component={Hipo5} durationInFrames={418} fps={30} width={1080} height={1920} />
     <Composition id="Hipo4" component={Hipo4} durationInFrames={394} fps={30} width={1080} height={1920} />
