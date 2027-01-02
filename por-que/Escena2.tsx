@@ -13,7 +13,7 @@ const BLOQUES: readonly Bloque[] = [
   [['aprende', 6.52], ['tu', 7.08], ['horario.', 7.32]],
 ];
 
-const Fondo = ({color, rayo}: {readonly color: string; readonly rayo: string}) => {
+export const Fondo = ({color, rayo}: {readonly color: string; readonly rayo: string}) => {
   const f = useCurrentFrame();
   return (
     <>
@@ -25,7 +25,7 @@ const Fondo = ({color, rayo}: {readonly color: string; readonly rayo: string}) =
   );
 };
 
-const Ojo = ({x, y, dx = 0, r = 34}: {readonly x: number; readonly y: number; readonly dx?: number; readonly r?: number}) => (
+export const Ojo = ({x, y, dx = 0, r = 34}: {readonly x: number; readonly y: number; readonly dx?: number; readonly r?: number}) => (
   <g transform={`translate(${x} ${y})`}>
     <ellipse rx={r} ry={r * 1.15} fill="#fff" stroke={T} strokeWidth={7} />
     <circle cx={dx} cy={4} r={r * 0.42} fill={T} />
