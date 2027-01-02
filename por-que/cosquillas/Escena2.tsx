@@ -73,7 +73,8 @@ const Zona = ({x, y, desde}: {readonly x: number; readonly y: number; readonly d
 };
 
 // Mano que señala: la punta del índice está en (0, 0) y el brazo sale hacia arriba a la derecha.
-const Dedo = () => (
+// `giro` dobla el índice desde su base: con él se hacen las cosquillas.
+const Dedo = ({giro = 0}: {readonly giro?: number}) => (
   <g transform="rotate(35)">
     {/* brazo y manga */}
     <rect x={-40} y={-640} width={190} height={240} rx={60} fill={PIEL} {...raya} strokeWidth={14} />
@@ -85,8 +86,10 @@ const Dedo = () => (
     <rect x={102} y={-305} width={60} height={112} rx={30} fill={PIEL} {...raya} strokeWidth={14} />
     <rect x={158} y={-312} width={54} height={96} rx={27} fill={PIEL} {...raya} strokeWidth={14} />
     {/* índice estirado */}
+    <g transform={`rotate(${giro} 0 -300)`}>
     <rect x={-45} y={-340} width={90} height={340} rx={45} fill={PIEL} {...raya} strokeWidth={14} />
     <path d="M-20 -32 Q0 -52 20 -32 M-26 -150 H26" fill="none" {...raya} strokeWidth={7} />
+    </g>
     {/* pulgar */}
     <path d="M-45 -400 C-110 -370 -135 -300 -105 -255 C-85 -230 -55 -245 -50 -275 C-45 -310 -20 -330 30 -335" fill={PIEL} {...raya} strokeWidth={14} />
   </g>
@@ -102,7 +105,7 @@ const Comienza = () => {
         <Cara risa={toca} />
       </g>
       <g transform={`translate(${tramo(f, 40, 78, 1250, 720) + (toca ? Math.sin(f * 1.3) * 30 : 0)} ${tramo(f, 40, 78, 1900, 1560)})`}>
-        <Dedo />
+        <Dedo giro={toca ? Math.sin(f * 1.3) * 22 : 0} />
       </g>
       <Letrero texto="LA PIEL" desde={30} ancho={520} />
     </>
@@ -165,7 +168,7 @@ const Receptores = () => {
           </g>
         ))}
         <g transform={`translate(${tramo(f, 40, 66, 900, 560)} ${tramo(f, 40, 66, 1000, 1550) + (f >= 66 && f < 117 ? Math.abs(Math.sin(f / 4)) * -40 : 0) - tramo(f, 108, 120, 0, 1900)})`}>
-          <Dedo />
+          <Dedo giro={f >= 66 ? Math.sin(f * 1.3) * 18 : 0} />
         </g>
       </g>
       {envia ? (
