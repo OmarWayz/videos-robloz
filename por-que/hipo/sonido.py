@@ -18,6 +18,7 @@ ESCENAS['1en'] = (9.86, (58, 116, 151, 215), (7, 25, 43, 110, 200), (255,))
 ESCENAS['2en'] = (10.3, (100, 180, 216), (), (2, 16, 29, 43, 242, 278))
 # las cosquillas
 ESCENAS['c1'] = (12.1, (80, 157, 296), (), (12, 34, 207, 237, 272, 332))
+ESCENAS['c2'] = (28.2, (132, 236, 432, 495, 660, 711, 767), (), (30, 145, 150, 177, 182, 208, 213, 250, 258, 266, 353, 606, 613, 620))
 clave = int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1]
 dur, cortes, hipos, pops = ESCENAS[clave]
 N = int(dur * q)
@@ -189,6 +190,27 @@ if clave == 'c1':
     golpe(296, 0.4)
     for i, hz in enumerate((784, 988, 1175, 1568)):  # se enciende la idea
         nota((332 + i * 2) / 30, hz, 0.7, 0.13)
+
+if clave == 'c2':
+    # la risa suena siempre que el personaje se ríe
+    risa(80, (320, 345, 310, 290), 0.2)
+    risa(108, (340, 320, 300), 0.18)
+    risa(664, (350, 385, 360, 330, 305), 0.27)
+    risa(693, (330, 350, 320), 0.24)
+    risa(715, (360, 390, 365, 340, 320), 0.26)
+    risa(745, (340, 360, 330), 0.22)
+    risa(772, (350, 370, 340, 320), 0.24)
+    risa(800, (330, 350, 325, 300), 0.22)
+    risa(826, (360, 340, 320), 0.2)
+    golpe(302, 0.25)  # el dedo toca
+    tono(353, 250, 900, 2.0, 0.07)  # la señal sube
+    golpe(414, 0.35)
+    for i, hz in enumerate((440, 415, 392, 370)):  # intriga
+        nota((436 + i * 9) / 30, hz, 0.6, 0.11)
+    golpe(606, 0.5)  # ¡no lo esperaba!
+    for k in range(9):  # pasos
+        golpe(793 + k * 6, 0.22)
+    tono(795, 300, 1100, 1.4, 0.07)
 
 mezcla = voz + fondo * 0.85
 mezcla *= np.minimum(1, (dur - T(dur)) / 0.1)

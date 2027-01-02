@@ -53,11 +53,11 @@ const OtraPregunta = () => {
 };
 
 /** Persona de medio cuerpo que se ríe o se queda seria. */
-export const Cara = ({risa}: {readonly risa: boolean}) => {
+export const Cara = ({risa, cuerpo = true}: {readonly risa: boolean; readonly cuerpo?: boolean}) => {
   const f = useCurrentFrame();
   return (
     <g transform={risa ? `translate(${Math.sin(f * 1.6) * 16} ${Math.abs(Math.sin(f * 0.9)) * -28}) rotate(${Math.sin(f / 3) * 7})` : ''}>
-      <path d="M-300 900 Q-300 250 0 230 Q300 250 300 900 Z" fill="#7cc95a" {...raya} strokeWidth={12} />
+      {cuerpo ? <path d="M-300 900 Q-300 250 0 230 Q300 250 300 900 Z" fill="#7cc95a" {...raya} strokeWidth={12} /> : null}
       <circle r={250} fill="#f2b48a" {...raya} strokeWidth={12} />
       <path d="M-250 -20 C-285 -290 20 -345 175 -215 C265 -165 250 -65 240 -45 C150 -160 60 -80 -35 -175 C-85 -85 -170 -100 -250 -20 Z" fill="#5a3825" {...raya} />
       {risa ? (
