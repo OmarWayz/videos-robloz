@@ -1,7 +1,6 @@
 import {useEffect, useState} from 'react';
 import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import {T, raya} from './comun';
-import {Diafragma} from './hipo/Cuerpo';
 import {Persona} from './hipo/Persona';
 
 // Logo y banner del canal «¡Ah, Por Eso!».
@@ -55,21 +54,17 @@ export const Logo = () => {
   );
 };
 
-const Despertador = () => (
-  <g>
-    <path d="M-150 -150 Q-215 -215 -110 -225 Q-60 -215 -80 -175 Z M150 -150 Q215 -215 110 -225 Q60 -215 80 -175 Z" fill="#e5484d" {...raya} strokeWidth={14} />
-    <path d="M-110 130 L-160 200 M110 130 L160 200" stroke={T} strokeWidth={34} strokeLinecap="round" />
-    <circle r={185} fill="#e5484d" {...raya} strokeWidth={16} />
-    <circle r={140} fill="#fff" {...raya} />
-    <path d="M0 0 V-100 M0 0 L70 35" fill="none" stroke={T} strokeWidth={22} strokeLinecap="round" />
-    <circle r={18} fill={T} />
-  </g>
-);
+// Un tema del canal: dibujo y nombre corto.
+const TEMAS = [
+  ['⏰', 'LA ALARMA'], ['😮', 'EL HIPO'], ['🐔', 'PIEL DE GALLINA'], ['🛌', 'SOÑAR QUE CAES'], ['🚪', '¿A QUÉ VENÍA?'],
+  ['🧠', 'FALSOS RECUERDOS'], ['👀', '¿ME MIRAN?'], ['🪶', 'COSQUILLAS'], ['🥱', 'BOSTEZOS'], ['⏳', 'EL TIEMPO VUELA'],
+] as const;
 
-const Pluma = () => (
-  <g>
-    <path d="M0 0 C40 -130 150 -190 250 -190 C240 -90 160 0 20 10 Z" fill="#fff" {...raya} strokeWidth={14} />
-    <path d="M-50 40 L200 -160 M60 -45 L140 -55 M100 -80 L175 -90 M30 -20 L100 -25" fill="none" {...raya} strokeWidth={10} />
+const Tema = ({x, y, icono, texto, giro}: {readonly x: number; readonly y: number; readonly icono: string; readonly texto: string; readonly giro: number}) => (
+  <g transform={`translate(${x} ${y}) rotate(${giro})`}>
+    <rect x={-146} y={-56} width={292} height={112} rx={28} fill="#fff" {...raya} strokeWidth={10} />
+    <text y={0} textAnchor="middle" fontSize={52} fontFamily="Noto Color Emoji">{icono}</text>
+    <text y={43} textAnchor="middle" fontSize={35} fontFamily="Anton" fill={T}>{texto}</text>
   </g>
 );
 
@@ -85,21 +80,14 @@ export const Banner = () => {
           <circle r={560} fill="#ffd23f" opacity={0.6} />
         </g>
         {/* fuera del centro: solo se ve en la tele y el ordenador */}
-        <g transform="translate(330 420) rotate(-16) scale(1.15)"><Despertador /></g>
-        <g transform="translate(2240 360) rotate(10) scale(0.95)"><Diafragma cara="susto" /></g>
-        <g transform="translate(140 1180) rotate(-10) scale(1.3)"><Pluma /></g>
-        <g transform="translate(2330 1080) rotate(12) scale(1.25)"><Foco /></g>
-        {[[760, 270, 240, -14], [1820, 280, 210, 14], [1050, 1220, 210, 12], [1500, 1240, 250, -12]].map(([x, y, t, g]) => <Texto key={x} x={x} y={y} talla={t} texto="?" color="#fff" giro={g} />)}
-        {/* los dos personajes asoman a los lados del nombre */}
-        <g transform="translate(635 745) rotate(-8) scale(0.5)"><Persona boca="hic" /></g>
-        <g transform="translate(1925 745) rotate(8) scale(0.5)"><Persona boca="susto" mira={-10} /></g>
-        <g transform="translate(1930 565) scale(0.3)"><Foco /></g>
-        <Texto x={630} y={600} talla={90} texto="¡HIC!" color="#ffd23f" giro={-14} />
-        <Texto x={1280} y={730} talla={205} texto="¡AH, POR ESO!" color="#fff" giro={-4} />
-        <g transform="translate(1280 850) rotate(-3) scale(0.9)">
-          <rect x={-470} y={-70} width={940} height={140} rx={40} fill={T} />
-          <text y={30} textAnchor="middle" fontFamily="Anton" fontSize={82} fill="#ffd23f">¿POR QUÉ NOS PASA ESO?</text>
-        </g>
+        {[[200, 280, 220, -14], [2360, 290, 200, 14], [640, 1210, 190, 12], [1280, 260, 170, -8], [1920, 1220, 230, -12], [1280, 1260, 180, 10]].map(([x, y, t, g]) => <Texto key={`${x}-${y}`} x={x} y={y} talla={t} texto="?" color="#fff" giro={g} />)}
+        <g transform="translate(275 760) rotate(-8) scale(0.72)"><Persona boca="hic" /></g>
+        <g transform="translate(2285 760) rotate(8) scale(0.72)"><Persona boca="susto" mira={-10} /></g>
+        <g transform="translate(2300 480) scale(0.45)"><Foco /></g>
+        <Texto x={270} y={545} talla={130} texto="¡HIC!" color="#ffd23f" giro={-14} />
+        {/* centro: lo que se ve en el móvil */}
+        <Texto x={1280} y={778} talla={150} texto="¡AH, POR ESO!" color="#fff" giro={-2} />
+        {TEMAS.map(([icono, texto], i) => <Tema key={texto} icono={icono} texto={texto} x={680 + (i % 5) * 300} y={i < 5 ? 572 : 870} giro={i % 2 ? 2 : -2} />)}
       </svg>
     </AbsoluteFill>
   );
