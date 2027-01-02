@@ -15,6 +15,7 @@ ESCENAS = {
 }
 # versión en inglés
 ESCENAS['1en'] = (9.86, (58, 116, 151, 215), (7, 25, 43, 110, 200), (255,))
+ESCENAS['2en'] = (10.3, (100, 180, 216), (), (2, 16, 29, 43, 242, 278))
 clave = int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1]
 dur, cortes, hipos, pops = ESCENAS[clave]
 N = int(dur * q)
@@ -92,6 +93,20 @@ if clave in AGUANTA:
     u = T(largo)
     fase = 6.283 * np.cumsum(260 + 520 * (u / largo) ** 2) / q
     pon(ini / 30 + 0.4, 0.07 * np.sin(fase) * (u / largo) * np.minimum(1, (largo - u) * 20))
+
+# respiración: (fotograma, True si toma aire)
+RESPIRA = {'2en': ((101, True), (121, False), (141, True), (161, False))}
+for f, toma in RESPIRA.get(clave, ()):
+    u = T(0.6)
+    ruido = azar.standard_normal(len(u))
+    ancho = 5 if toma else 14
+    ruido = np.convolve(ruido, np.ones(ancho) / ancho, "same") - np.convolve(ruido, np.ones(60) / 60, "same")
+    pon(f / 30, (0.16 if toma else 0.2) * ruido * np.sin(3.1416 * u / 0.6) ** 1.5)
+# campanitas al presentar al protagonista
+CAMPANA = {'2en': 183}
+if clave in CAMPANA:
+    for i, hz in enumerate((784, 988, 1175, 1568)):
+        nota(CAMPANA[clave] / 30 + i * 0.07, hz, 0.7, 0.13)
 
 mezcla = voz + fondo * 0.85
 mezcla *= np.minimum(1, (dur - T(dur)) / 0.1)

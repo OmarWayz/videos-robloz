@@ -3,6 +3,7 @@ import {Rotulos, T, raya, rebote, tramo, type Bloque} from '../comun';
 import {Fondo} from '../Escena2';
 import {Diafragma, Pulmones} from './Cuerpo';
 import {Persona} from './Persona';
+import {useTexto} from './idioma';
 
 // Segundos sacados del audio (la voz empieza en 0,2).
 const BLOQUES: readonly Bloque[] = [
@@ -58,6 +59,7 @@ const Respira = () => {
 };
 
 const Presenta = () => {
+  const t = useTexto();
   const f = useCurrentFrame(); // empieza en 6,8 s
   return (
     <>
@@ -67,7 +69,7 @@ const Presenta = () => {
       </g>
       <g transform={`translate(540 1530) rotate(-3) scale(${rebote(f, 7, 12)})`}>
         <rect x={-380} y={-105} width={760} height={210} rx={45} fill="#ffd23f" {...raya} strokeWidth={14} />
-        <text y={55} textAnchor="middle" fontFamily="Anton" fontSize={150} fill={T}>DIAFRAGMA</text>
+        <text y={55} textAnchor="middle" fontFamily="Anton" fontSize={150} fill={T}>{t('DIAFRAGMA', 'DIAPHRAGM')}</text>
       </g>
       {Array.from({length: 8}, (_, i) => <text key={i} x={540 + Math.cos(i * 0.8) * 440} y={1150 + Math.sin(i * 0.8) * 340} textAnchor="middle" fontSize={rebote(f, 8 + i, 10) * (60 + (i % 3) * 20)} fill="#fff">✦</text>)}
     </>
@@ -105,7 +107,7 @@ const Anatomia = () => {
   );
 };
 
-const PLANOS = [[Misterio, 0, 117], [Respira, 117, 204], [Presenta, 204, 243], [Anatomia, 243, 381]] as const;
+export const PLANOS = [[Misterio, 0, 117], [Respira, 117, 204], [Presenta, 204, 243], [Anatomia, 243, 381]] as const;
 
 export const Escena2 = () => (
   <AbsoluteFill style={{backgroundColor: T}}>
