@@ -27,7 +27,7 @@ import {Miniatura as HipoMiniatura} from '../por-que/hipo/Miniatura';
 
 export const Root = () => (
   <>
-    <Composition id="Hiccups1" component={Hiccups1} durationInFrames={270} fps={30} width={1080} height={1920} />
+    <Composition id="Hiccups1" component={Hiccups1} durationInFrames={296} fps={30} width={1080} height={1920} />
     <Still id="HipoMiniatura" component={HipoMiniatura} width={1080} height={1920} />
     <Composition id="Hipo5" component={Hipo5} durationInFrames={418} fps={30} width={1080} height={1920} />
     <Composition id="Hipo4" component={Hipo4} durationInFrames={394} fps={30} width={1080} height={1920} />

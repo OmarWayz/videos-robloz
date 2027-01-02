@@ -14,7 +14,7 @@ ESCENAS = {
     5: (13.95, (30, 61, 174, 268, 353), (), (3, 34, 121, 131, 145, 157, 217, 278, 290, 302, 377)),
 }
 # versión en inglés
-ESCENAS['1en'] = (9.0, (78, 106, 138, 196), (10, 34, 59, 103, 182), (233,))
+ESCENAS['1en'] = (9.86, (85, 116, 151, 215), (11, 37, 64, 113, 200), (255,))
 clave = int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1]
 dur, cortes, hipos, pops = ESCENAS[clave]
 N = int(dur * q)
