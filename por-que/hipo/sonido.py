@@ -162,9 +162,27 @@ if clave == 5:
     for i, hz in enumerate((523, 659, 784, 1047)):  # fanfarria
         nota((356 + i * 4) / 30, hz, 0.5, 0.12)
 
+def risa(f, tonos, g):  # «ja, ja, ja»: cuerdas vocales filtradas como una «a»
+    from scipy.signal import lfilter
+
+    for i, hz in enumerate(tonos):
+        u = T(0.14)
+        fase = np.cumsum(hz * (1.08 - 0.9 * u)) / q
+        fuente = 2 * (fase % 1) - 1 + 0.25 * azar.standard_normal(len(u))
+        silaba = sum(
+            peso * lfilter([1 - r], [1, -2 * r * np.cos(6.283 * frec / q), r * r], fuente)
+            for frec, ancho, peso in ((900, 110, 1.0), (1400, 130, 0.6), (2900, 200, 0.25))
+            for r in [np.exp(-3.1416 * ancho / q)]
+        )
+        aire = np.convolve(azar.standard_normal(len(u)), np.ones(4) / 4, "same") * np.exp(-u * 70)  # la «j»
+        x = silaba / np.abs(silaba).max() * np.minimum(1, np.maximum(0, u - 0.025) * 60) * np.minimum(1, (0.14 - u) * 25) + 0.5 * aire
+        pon(f / 30 + i * 0.17, g * (1 - 0.08 * i) * x)
+
+
 if clave == 'c1':
-    for i in range(14):  # risitas
-        tono(89 + i * 4.5, 620 + 90 * (i % 3), 420 + 60 * (i % 3), 0.11, 0.09)
+    risa(90, (330, 350, 325, 305, 285), 0.24)
+    risa(120, (300, 340, 320, 300), 0.22)
+    risa(143, (360, 390, 350, 320), 0.3)
     for i in range(3):  # grillos: no pasa nada
         for k in range(4):
             tono(237 + i * 16 + k * 1.5, 4200, 4200, 0.03, 0.06)
