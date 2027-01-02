@@ -56,6 +56,16 @@ for f in pops:
     u = T(0.12)
     pon(f / 30, 0.22 * np.sin(6.283 * (300 * u + 2500 * u * u)) * np.exp(-u * 30))
 
+# el fantasma: un "uuUUuh" que tiembla, justo cuando aparece
+FANTASMA = {'1en': 172}  # fotograma
+if clave in FANTASMA:
+    u = T(1.4)
+    tono = np.interp(u, [0, 0.35, 0.8, 1.4], [300, 620, 560, 260]) * (1 + 0.06 * np.sin(6.283 * 6.5 * u))
+    fase = 6.283 * np.cumsum(tono) / q
+    pon(FANTASMA[clave] / 30, 0.17 * (np.sin(fase) + 0.3 * np.sin(2 * fase) + 0.12 * np.sin(3 * fase)) * np.minimum(1, u * 10) * np.minimum(1, (1.4 - u) * 3))
+    u = T(0.25)
+    pon(FANTASMA[clave] / 30, 0.35 * np.sin(6.283 * 80 * u) * np.exp(-u * 16))
+
 mezcla = voz + fondo * 0.85
 mezcla *= np.minimum(1, (dur - T(dur)) / 0.1)
 sf.write(sys.argv[3], mezcla * min(1, 0.89 / np.abs(mezcla).max()), q)
