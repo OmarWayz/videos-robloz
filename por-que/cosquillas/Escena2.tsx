@@ -72,10 +72,23 @@ const Zona = ({x, y, desde}: {readonly x: number; readonly y: number; readonly d
   );
 };
 
+// Mano que señala: la punta del índice está en (0, 0) y el brazo sale hacia arriba a la derecha.
 const Dedo = () => (
-  <g>
-    <path d="M0 0 C-40 -10 -45 -70 -30 -130 L10 -320 C70 -420 230 -420 290 -330 L250 -210 C200 -130 120 -160 110 -190 L60 -40 C45 10 25 10 0 0 Z" fill={PIEL} {...raya} strokeWidth={14} />
-    <path d="M110 -190 L140 -290 M180 -175 L210 -270" fill="none" {...raya} />
+  <g transform="rotate(35)">
+    {/* brazo y manga */}
+    <rect x={-40} y={-640} width={190} height={240} rx={60} fill={PIEL} {...raya} strokeWidth={14} />
+    <rect x={-62} y={-780} width={234} height={200} rx={40} fill="#e5484d" {...raya} strokeWidth={14} />
+    {/* palma */}
+    <path d="M-55 -300 C-70 -400 -30 -470 60 -470 C160 -470 215 -420 205 -320 L190 -250 H-50 Z" fill={PIEL} {...raya} strokeWidth={14} />
+    {/* tres dedos doblados */}
+    <rect x={42} y={-300} width={62} height={125} rx={31} fill={PIEL} {...raya} strokeWidth={14} />
+    <rect x={102} y={-305} width={60} height={112} rx={30} fill={PIEL} {...raya} strokeWidth={14} />
+    <rect x={158} y={-312} width={54} height={96} rx={27} fill={PIEL} {...raya} strokeWidth={14} />
+    {/* índice estirado */}
+    <rect x={-45} y={-340} width={90} height={340} rx={45} fill={PIEL} {...raya} strokeWidth={14} />
+    <path d="M-20 -32 Q0 -52 20 -32 M-26 -150 H26" fill="none" {...raya} strokeWidth={7} />
+    {/* pulgar */}
+    <path d="M-45 -400 C-110 -370 -135 -300 -105 -255 C-85 -230 -55 -245 -50 -275 C-45 -310 -20 -330 30 -335" fill={PIEL} {...raya} strokeWidth={14} />
   </g>
 );
 
