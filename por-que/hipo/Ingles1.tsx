@@ -16,4 +16,4 @@ const BLOQUES: readonly Bloque[] = [
   [['inside', 8.56], ['your', 8.82], ['body?', 9.09]],
 ];
 
-export const Ingles1 = () => <EscenaIngles planos={PLANOS} cortes={[0, 85, 116, 151, 215, 296]} bloques={BLOQUES} audio="hiccups1" />;
+export const Ingles1 = () => <EscenaIngles planos={PLANOS} cortes={[0, 58, 116, 151, 215, 296]} bloques={BLOQUES} audio="hiccups1" />;

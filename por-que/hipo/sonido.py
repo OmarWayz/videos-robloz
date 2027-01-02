@@ -14,7 +14,7 @@ ESCENAS = {
     5: (13.95, (30, 61, 174, 268, 353), (), (3, 34, 121, 131, 145, 157, 217, 278, 290, 302, 377)),
 }
 # versión en inglés
-ESCENAS['1en'] = (9.86, (85, 116, 151, 215), (11, 37, 64, 113, 200), (255,))
+ESCENAS['1en'] = (9.86, (58, 116, 151, 215), (7, 25, 43, 110, 200), (255,))
 clave = int(sys.argv[1]) if sys.argv[1].isdigit() else sys.argv[1]
 dur, cortes, hipos, pops = ESCENAS[clave]
 N = int(dur * q)
@@ -77,17 +77,17 @@ for f in TRAGOS.get(clave, ()):
     pon(f / 30, 0.08 * np.convolve(azar.standard_normal(len(u)), np.ones(30) / 30, "same") * 3 * np.exp(-u * 60))
 
 # aguantar la respiración: toma aire, el corazón late y la presión sube
-AGUANTA = {'1en': (85, 113)}  # fotogramas: toma aire, hipo
+AGUANTA = {'1en': (58, 110)}  # fotogramas: toma aire, hipo
 if clave in AGUANTA:
     ini, fin = AGUANTA[clave]
     u = T(0.5)
     ruido = azar.standard_normal(len(u))
     ruido = np.convolve(ruido, np.ones(3) / 3, "same") - np.convolve(ruido, np.ones(25) / 25, "same")
     pon(ini / 30 - 0.05, 0.28 * ruido * (u / 0.5) ** 1.5 * np.minimum(1, (0.5 - u) * 25))
-    for k in range(3):  # latidos
+    for k in range(4):  # latidos
         for d, g in ((0, 0.4), (0.13, 0.28)):
             v = T(0.12)
-            pon(ini / 30 + 0.45 + k * 0.28 + d, g * np.sin(6.283 * 75 * v) * np.exp(-v * 28))
+            pon(ini / 30 + 0.55 + k * 0.3 + d, g * np.sin(6.283 * 75 * v) * np.exp(-v * 28))
     largo = (fin - ini) / 30 - 0.4
     u = T(largo)
     fase = 6.283 * np.cumsum(260 + 520 * (u / largo) ** 2) / q
