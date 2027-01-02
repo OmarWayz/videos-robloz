@@ -11,7 +11,8 @@ const Linea = ({y, talla, texto, fondo, giro}: {readonly y: number; readonly tal
 );
 
 // Lo importante queda entre y=240 y y=1680: es lo que se ve en la cuadrícula del perfil.
-export const Miniatura = () => {
+// `encoger` junta todo hacia el centro: Facebook recorta la portada por arriba y por abajo.
+export const Miniatura = ({encoger = 1}: {readonly encoger?: number}) => {
   const [espera] = useState(() => delayRender('fuente'));
   useEffect(() => {
     new FontFace('Anton', `url(${staticFile('fuentes/Anton.woff2')})`).load().then((fuente) => {
@@ -27,6 +28,9 @@ export const Miniatura = () => {
           <circle r={640} fill="#ffd23f" opacity={0.45} />
           <circle r={440} fill="#ffd23f" opacity={0.65} />
         </g>
+      </svg>
+      <AbsoluteFill style={{transform: `scale(${encoger})`}}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{overflow: 'visible'}}>
         {/* cara muy grande, que se lea en pequeño */}
         <g transform="translate(540 1160) rotate(-6) scale(1.38)">
           <Persona boca="hic" />
@@ -41,6 +45,9 @@ export const Miniatura = () => {
       </svg>
       <Linea y={260} talla={175} texto="¿POR QUÉ" fondo="#fff" giro={-4} />
       <Linea y={500} talla={200} texto="TE DA HIPO?" fondo="#ffd23f" giro={2} />
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
+
+export const PortadaFacebook = () => <Miniatura encoger={0.8} />;

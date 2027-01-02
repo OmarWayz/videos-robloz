@@ -26,13 +26,14 @@ import {Ingles1 as Hiccups1} from '../por-que/hipo/Ingles1';
 import {Ingles2 as Hiccups2} from '../por-que/hipo/Ingles2';
 import {NATURALES} from '../por-que/Natural';
 import {Banner, Logo} from '../por-que/Canal';
-import {Miniatura as HipoMiniatura} from '../por-que/hipo/Miniatura';
+import {Miniatura as HipoMiniatura, PortadaFacebook as HipoPortadaFB} from '../por-que/hipo/Miniatura';
 
 export const Root = () => (
   <>
     <Composition id="Hiccups2" component={Hiccups2} durationInFrames={309} fps={30} width={1080} height={1920} />
     <Composition id="Hiccups1" component={Hiccups1} durationInFrames={296} fps={30} width={1080} height={1920} />
     {NATURALES.map(({id, Componente, dura}) => <Composition key={id} id={id} component={Componente} durationInFrames={dura} fps={30} width={1080} height={1920} />)}
+    <Still id="HipoPortadaFacebook" component={HipoPortadaFB} width={1080} height={1920} />
     <Still id="CanalLogo" component={Logo} width={800} height={800} />
     <Still id="CanalBanner" component={Banner} width={2560} height={1440} />
     <Still id="HipoMiniatura" component={HipoMiniatura} width={1080} height={1920} />
