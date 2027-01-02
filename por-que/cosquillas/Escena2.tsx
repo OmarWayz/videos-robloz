@@ -107,7 +107,7 @@ const Comienza = () => {
       <g transform={`translate(${tramo(f, 40, 78, 1250, 720) + (toca ? Math.sin(f * 1.3) * 30 : 0)} ${tramo(f, 40, 78, 1900, 1560)})`}>
         <Dedo giro={toca ? Math.sin(f * 1.3) * 22 : 0} />
       </g>
-      <Letrero texto="LA PIEL" desde={30} ancho={520} />
+      <Letrero texto="LA PIEL" y={1830} desde={30} ancho={520} />
     </>
   );
 };
